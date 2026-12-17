@@ -31,6 +31,14 @@ export type ContactSubmission = {
   message: string;
   preferred_date: string;
   created_at: string;
+  /** "support" | "security" | "other" — older records may not have it. */
+  need?: string;
+  website?: string;
+  ticket_volume?: string;
+  channels?: string[];
+  helpdesk?: string;
+  /** UTM / referrer info captured at submission. */
+  source?: string;
 };
 
 export const CATEGORIES = [

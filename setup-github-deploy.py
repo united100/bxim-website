@@ -21,7 +21,7 @@ if hasattr(sys.stdout, "reconfigure"):
 # ── Config ─────────────────────────────────────────────────────────────────────
 REGION      = "us-east-1"
 GITHUB_ORG  = "united100"
-GITHUB_REPO = "cyberguard-compass"
+GITHUB_REPO = "bxim-website"
 
 # AWS resource names / IDs already provisioned
 LAMBDA_FN      = "bxim-website-ssr"

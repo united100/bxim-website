@@ -5,7 +5,10 @@ import { PageShell, PageHero } from "@/components/PageShell";
 
 export const Route = createFileRoute("/book-consultation")({
   head: () => ({
+    links: [{ rel: "canonical", href: "https://www.bxim.in/book-consultation" }],
     meta: [
+      { property: "og:url", content: "https://www.bxim.in/book-consultation" },
+      { property: "og:image", content: "https://www.bxim.in/brand/og-default.png" },
       { title: "Book a Security Consultation — BXIM Consultancy" },
       { name: "description", content: "Schedule a free 30-minute cybersecurity consultation with BXIM. We'll review your posture and outline practical next steps." },
       { property: "og:title", content: "Book a Security Consultation" },

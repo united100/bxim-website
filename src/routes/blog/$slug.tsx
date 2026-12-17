@@ -13,6 +13,23 @@ export const Route = createFileRoute("/blog/$slug")({
     return post;
   },
   head: ({ loaderData }) => ({
+    links: loaderData ? [{ rel: "canonical", href: `https://www.bxim.in/blog/${loaderData.slug}` }] : [],
+    scripts: loaderData
+      ? [{
+          type: "application/ld+json",
+          children: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "Article",
+            headline: loaderData.title,
+            description: loaderData.excerpt,
+            datePublished: loaderData.published_at,
+            dateModified: loaderData.updated_at,
+            author: { "@type": "Organization", name: "BXIM Consultancy" },
+            publisher: { "@id": "https://www.bxim.in/#organization" },
+            mainEntityOfPage: `https://www.bxim.in/blog/${loaderData.slug}`,
+          }),
+        }]
+      : [],
     meta: loaderData
       ? [
           { title: `${loaderData.title} — BXIM Consultancy Blog` },

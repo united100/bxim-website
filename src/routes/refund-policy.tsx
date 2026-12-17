@@ -3,7 +3,10 @@ import { PageShell, PageHero } from "@/components/PageShell";
 
 export const Route = createFileRoute("/refund-policy")({
   head: () => ({
+    links: [{ rel: "canonical", href: "https://www.bxim.in/refund-policy" }],
     meta: [
+      { property: "og:url", content: "https://www.bxim.in/refund-policy" },
+      { property: "og:image", content: "https://www.bxim.in/brand/og-default.png" },
       { title: "Refund & Cancellation Policy — BXIM Consultancy" },
       { name: "description", content: "Refund and Cancellation Policy for services provided by BXIM Consultancy Private Limited." },
       { property: "og:title", content: "Refund & Cancellation Policy — BXIM Consultancy" },

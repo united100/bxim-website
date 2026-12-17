@@ -1,97 +1,84 @@
 import { Link } from "@tanstack/react-router";
 import { useState, useEffect } from "react";
-import { Menu, X } from "lucide-react";
+import { Menu, X, ArrowRight } from "lucide-react";
 import { BximWordmark } from "@/components/BximWordmark";
 
 const nav = [
-  { to: "/", label: "Home" },
-  { to: "/services", label: "Services" },
-  { to: "/iso-audit", label: "ISO Audit" },
-  { to: "/cloud-security", label: "Cloud Security" },
-  { to: "/blog", label: "Blog" },
+  { to: "/customer-support", label: "Customer Support" },
+  { to: "/services", label: "Security Services" },
   { to: "/about", label: "About" },
+  { to: "/blog", label: "Insights" },
   { to: "/contact", label: "Contact" },
-];
+] as const;
 
 export function Header() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
-    window.addEventListener("scroll", onScroll);
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   return (
     <header
-      className={`fixed top-0 inset-x-0 z-50 border-b transition-all duration-300 ${
-        scrolled
-          ? "bg-background/95 py-2 border-border shadow-card backdrop-blur-xl"
-          : "py-2 bg-background/90 border-border/70 backdrop-blur-md"
+      className={`fixed inset-x-0 top-0 z-50 border-b bg-white/95 backdrop-blur transition-shadow duration-300 ${
+        scrolled ? "border-border shadow-card" : "border-transparent"
       }`}
     >
-      <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
-        {/* Logo */}
-        <Link
-          to="/"
-          className="flex items-center group shrink-0 transition-opacity duration-200 hover:opacity-90"
-          aria-label="BXIM Consultancy — Home"
-        >
-          <BximWordmark height={62} className="w-[111px]" />
+      <div className="container-site flex h-[72px] items-center justify-between gap-6">
+        <Link to="/" aria-label="BXIM Consultancy — Home" className="shrink-0">
+          <BximWordmark height={46} />
         </Link>
 
-        {/* Desktop nav */}
-        <nav className="hidden lg:flex items-center gap-0.5">
+        <nav className="hidden items-center gap-1 lg:flex" aria-label="Main">
           {nav.map((n) => (
             <Link
               key={n.to}
               to={n.to}
-              className="px-3 py-2 text-sm font-semibold text-muted-foreground hover:text-accent transition-colors rounded-lg hover:bg-secondary"
-              activeProps={{ className: "px-3 py-2 text-sm font-semibold text-accent rounded-lg bg-secondary" }}
+              className="rounded-md px-3 py-2 text-[15px] font-medium text-slate-600 transition-colors hover:text-brand-deep"
+              activeProps={{ className: "rounded-md px-3 py-2 text-[15px] font-semibold text-brand-deep" }}
             >
               {n.label}
             </Link>
           ))}
-          <Link
-            to="/book-consultation"
-            className="ml-4 px-5 py-2.5 text-sm font-semibold bg-primary text-primary-foreground rounded-lg shadow-card hover:shadow-glow transition-all duration-300 hover:-translate-y-0.5"
-          >
-            Book Consultation
+          <Link to="/pilot" className="btn-action ml-3 !py-2.5 text-[15px]">
+            Start free pilot <ArrowRight className="h-4 w-4" />
           </Link>
         </nav>
 
-        {/* Mobile toggle */}
         <button
           onClick={() => setOpen(!open)}
-          className="lg:hidden p-2 text-foreground rounded-lg hover:bg-secondary/50 transition-colors"
-          aria-label="Toggle menu"
+          className="rounded-md p-2 text-navy lg:hidden"
+          aria-label={open ? "Close menu" : "Open menu"}
+          aria-expanded={open}
         >
-          {open ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+          {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
         </button>
       </div>
 
-      {/* Mobile menu */}
       {open && (
-        <div className="lg:hidden bg-background mt-2 mx-4 rounded-xl p-3 flex flex-col gap-1 border border-border shadow-card animate-in fade-in slide-in-from-top-3 duration-200">
-          {nav.map((n) => (
-            <Link
-              key={n.to}
-              to={n.to}
-              onClick={() => setOpen(false)}
-              className="px-4 py-3 rounded-xl text-sm font-medium text-foreground/80 hover:text-foreground hover:bg-secondary/60 transition-colors"
-            >
-              {n.label}
+        <div className="border-t border-border bg-white lg:hidden">
+          <nav className="container-site flex flex-col py-3" aria-label="Mobile">
+            {nav.map((n) => (
+              <Link
+                key={n.to}
+                to={n.to}
+                onClick={() => setOpen(false)}
+                className="rounded-md px-2 py-3 text-base font-medium text-navy hover:bg-mist"
+              >
+                {n.label}
+              </Link>
+            ))}
+            <Link to="/pilot" onClick={() => setOpen(false)} className="btn-action mt-2">
+              Start free pilot
             </Link>
-          ))}
-          <div className="h-px bg-border/50 my-1" />
-          <Link
-            to="/book-consultation"
-            onClick={() => setOpen(false)}
-            className="px-4 py-3 text-center text-sm font-semibold bg-primary text-primary-foreground rounded-lg"
-          >
-            Book Consultation
-          </Link>
+            <Link to="/book-consultation" onClick={() => setOpen(false)} className="btn-outline mt-2">
+              Book a security consultation
+            </Link>
+          </nav>
         </div>
       )}
     </header>

@@ -3,7 +3,10 @@ import { PageShell, PageHero } from "@/components/PageShell";
 
 export const Route = createFileRoute("/privacy-policy")({
   head: () => ({
+    links: [{ rel: "canonical", href: "https://www.bxim.in/privacy-policy" }],
     meta: [
+      { property: "og:url", content: "https://www.bxim.in/privacy-policy" },
+      { property: "og:image", content: "https://www.bxim.in/brand/og-default.png" },
       { title: "Privacy Policy — BXIM Consultancy" },
       { name: "description", content: "Privacy Policy for BXIM Consultancy Private Limited. Learn how we collect, use, and protect your personal information." },
       { property: "og:title", content: "Privacy Policy — BXIM Consultancy" },

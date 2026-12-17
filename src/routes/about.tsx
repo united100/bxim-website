@@ -1,179 +1,123 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { motion } from "framer-motion";
-import { Target, Eye, Heart, Award, Shield, Lock, CheckCircle2, ArrowRight, Building2 } from "lucide-react";
+import { ArrowRight, Check, Award } from "lucide-react";
 import { PageShell, PageHero } from "@/components/PageShell";
+import { Reveal, SectionHeader } from "@/components/Reveal";
+import { COMPANY, OFFICES, pageHead } from "@/lib/site";
 
 export const Route = createFileRoute("/about")({
-  head: () => ({
-    meta: [
-      { title: "About BXIM Consultancy — OSCP-Led Cybersecurity Advisory" },
-      { name: "description", content: "BXIM Consultancy Private Limited is an OSCP-led cybersecurity advisory firm helping startups and businesses build secure digital infrastructure." },
-      { property: "og:title", content: "About BXIM Consultancy" },
-      { property: "og:description", content: "OSCP-certified cybersecurity advisory for modern businesses. ISO 27001, AWS cloud security, and web application review." },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
+  head: () =>
+    pageHead({
+      title: "About BXIM Consultancy — Founder-Led Support & Security",
+      description:
+        "BXIM Consultancy is an ISO/IEC 27001 certified firm providing 24/7 customer support and cybersecurity services, founded by OSCP-certified engineer Manas Gupta, with offices in India and the US.",
+      path: "/about",
+    }),
   component: About,
 });
 
-const values = [
-  { icon: Target, title: "Our Mission", body: "Make enterprise-grade cybersecurity practical and accessible for growing businesses — without the big-firm overhead or generic reports." },
-  { icon: Eye, title: "Our Vision", body: "A digital ecosystem where every business operates with confidence, clear security posture, and trust from their customers and partners." },
-  { icon: Heart, title: "Our Values", body: "Practical advice, transparent communication, authorization-only operations, and measurable security improvements that move the needle." },
-];
-
-const trustPoints = [
-  "OSCP-certified offensive security leadership on every engagement",
-  "Deep AWS cloud security expertise aligned to Well-Architected best practices",
-  "ISO 27001 audit documentation and readiness support for growing businesses",
-  "Authorization-only security operations — we only assess what you've authorized",
-  "Practical, business-aligned remediation — not just a list of CVEs",
-  "Founder-led engagements — no junior handoff after the sales call",
+const principles = [
+  { t: "Written scope, always", d: "Security work happens only on systems you approve in writing; support agents access only what their role needs." },
+  { t: "Senior oversight", d: "A senior lead reviews every security report and every support escalation." },
+  { t: "Measurable results", d: "Findings ranked by business risk; support judged on response time, resolution and CSAT." },
+  { t: "Plain communication", d: "Clear reports and weekly reviews, without jargon or padding." },
 ];
 
 function About() {
   return (
     <PageShell>
       <PageHero
-        eyebrow="About Us"
-        title="Practical security expertise for modern businesses."
-        subtitle="BXIM Consultancy Private Limited is an OSCP-led cybersecurity firm focused on real-world security review, ISO audit support, and cloud security guidance."
+        eyebrow="About BXIM"
+        title="One firm for the people who talk to your customers and the systems that protect them."
+        subtitle="BXIM Consultancy provides 24/7 customer support for e-commerce brands and cybersecurity services for growing companies, both run under ISO/IEC 27001 certified controls."
       />
 
-      {/* Who We Are */}
-      <section className="max-w-7xl mx-auto px-6 py-20 grid lg:grid-cols-2 gap-16 items-start">
-        <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
-          <span className="text-xs font-semibold uppercase tracking-widest text-accent">Who We Are</span>
-          <h2 className="mt-4 text-3xl md:text-4xl font-display font-bold text-silver-gradient">
-            Enterprise-grade security, founder-led delivery.
-          </h2>
-          <p className="mt-6 text-muted-foreground text-lg leading-relaxed">
-            BXIM Consultancy Private Limited is a New Delhi-based cybersecurity firm
-            providing professional ISO audit support, cloud security review, and advisory
-            services to startups, SaaS companies, healthcare platforms, and growing digital organizations.
-          </p>
-          <p className="mt-4 text-muted-foreground leading-relaxed">
-            Led by an OSCP-certified security professional with deep AWS cloud security
-            knowledge, we focus on practical, business-aligned outcomes. Not check-the-box
-            reports. Not generic templates. Real security work, delivered with transparency.
-          </p>
-          <p className="mt-4 text-muted-foreground leading-relaxed">
-            We operate exclusively on an authorization-only basis — every security
-            assessment, review, and consultation is scoped, agreed, and documented before
-            any work begins.
-          </p>
-
-          <div className="mt-10">
-            <Link to="/book-consultation" className="inline-flex items-center gap-2 px-7 py-3.5 bg-gradient-cyan text-accent-foreground font-semibold rounded-xl hover:shadow-glow transition-all text-sm">
-              Work With Us <ArrowRight className="w-4 h-4" />
-            </Link>
+      {/* Founder */}
+      <section className="container-site grid items-center gap-12 py-20 lg:grid-cols-5">
+        <Reveal className="lg:col-span-2">
+          <div className="relative mx-auto aspect-square w-full max-w-sm overflow-hidden rounded-xl bg-mist">
+            <div className="absolute inset-0 dot-bg" />
+            <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
+              <span className="flex h-28 w-28 items-center justify-center rounded-full bg-navy text-4xl font-bold text-brand" style={{ fontFamily: "var(--font-display)" }}>MG</span>
+              <p className="mt-5 text-xl font-bold text-navy" style={{ fontFamily: "var(--font-display)" }}>{COMPANY.founder}</p>
+              <p className="text-sm text-muted-foreground">{COMPANY.founderTitle}</p>
+            </div>
           </div>
-        </motion.div>
-
-        <div className="grid gap-4">
-          {values.map((b, i) => (
-            <motion.div
-              key={b.title}
-              initial={{ opacity: 0, x: 20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: i * 0.1 }}
-              className="glass rounded-2xl p-6"
-            >
-              <div className="w-10 h-10 rounded-xl bg-accent/10 flex items-center justify-center mb-4">
-                <b.icon className="w-5 h-5 text-accent" />
-              </div>
-              <h3 className="font-display text-lg font-semibold mb-2">{b.title}</h3>
-              <p className="text-sm text-muted-foreground leading-relaxed">{b.body}</p>
-            </motion.div>
-          ))}
-        </div>
-      </section>
-
-      {/* Why Businesses Trust BXIM */}
-      <section className="max-w-7xl mx-auto px-6 py-20 border-t border-border/40">
-        <div className="grid lg:grid-cols-2 gap-12 items-center">
-          <motion.div initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
-            <span className="text-xs font-semibold uppercase tracking-widest text-accent">Why Trust BXIM</span>
-            <h2 className="mt-4 text-3xl md:text-4xl font-display font-bold text-silver-gradient">
-              Why businesses trust BXIM.
-            </h2>
-            <p className="mt-5 text-muted-foreground text-lg leading-relaxed">
-              Trust is earned through consistency, expertise, and transparency. Here's
-              what differentiates BXIM from generic security consulting firms.
-            </p>
-            <ul className="mt-8 space-y-3">
-              {trustPoints.map((p) => (
-                <li key={p} className="flex items-start gap-3">
-                  <CheckCircle2 className="w-5 h-5 text-accent mt-0.5 shrink-0" />
-                  <span className="text-foreground/90 text-sm leading-relaxed">{p}</span>
+        </Reveal>
+        <div className="lg:col-span-3">
+          <SectionHeader
+            eyebrow="Leadership"
+            title={`Led by ${COMPANY.founder}, ${COMPANY.founderTitle}.`}
+            intro="Manas is a senior security engineer holding the OSCP and AWS Certified Security – Specialty credentials. He founded BXIM to give growing businesses the security discipline of an enterprise — and to run customer support with the same care for data."
+          />
+          <Reveal delay={0.08}>
+            <ul className="mt-6 flex flex-wrap gap-2">
+              {[...COMPANY.founderCredentials, ...COMPANY.credentials].map((c) => (
+                <li key={c} className="inline-flex items-center gap-1.5 rounded-md border border-border bg-white px-3 py-1.5 text-sm font-medium text-navy">
+                  <Award className="h-4 w-4 text-brand-deep" /> {c}
                 </li>
               ))}
             </ul>
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, x: 20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            className="grid grid-cols-2 gap-4"
-          >
-            {[
-              { icon: Award, title: "OSCP Certified", desc: "Offensive Security Certified Professional — the gold standard for practical security skills." },
-              { icon: Shield, title: "AWS Security", desc: "Cloud-native security assessment aligned to AWS Well-Architected Security Pillar." },
-              { icon: Lock, title: "ISO 27001", desc: "Full audit readiness support from gap analysis to certification preparation." },
-              { icon: Building2, title: "Enterprise Mindset", desc: "We apply enterprise security thinking to organizations of every size." },
-            ].map(({ icon: Icon, title, desc }) => (
-              <div key={title} className="glass rounded-2xl p-6 hover:border-accent/30 transition-all duration-300">
-                <div className="w-10 h-10 rounded-xl bg-accent/10 flex items-center justify-center mb-4">
-                  <Icon className="w-5 h-5 text-accent" />
-                </div>
-                <div className="font-display font-semibold text-sm mb-1.5">{title}</div>
-                <p className="text-xs text-muted-foreground leading-relaxed">{desc}</p>
-              </div>
-            ))}
-          </motion.div>
+          </Reveal>
         </div>
       </section>
 
-      {/* Company Details */}
-      <section className="max-w-7xl mx-auto px-6 py-20 border-t border-border/40">
-        <motion.div
-          initial={{ opacity: 0, scale: 0.98 }}
-          whileInView={{ opacity: 1, scale: 1 }}
-          viewport={{ once: true }}
-          className="glass rounded-3xl p-10 md:p-14 relative overflow-hidden"
-        >
-          <div className="absolute inset-0 bg-gradient-hero opacity-30" />
-          <div className="relative">
-            <h2 className="text-2xl md:text-3xl font-display font-bold text-silver-gradient mb-8">Company Details</h2>
-            <div className="grid md:grid-cols-2 gap-x-12 gap-y-4 text-sm">
-              {[
-                { k: "Legal Name", v: "BXIM Consultancy Private Limited" },
-                { k: "CIN", v: "U72900DL2023PTC409614" },
-                { k: "GSTIN", v: "07AALCB3545M1ZB" },
-                { k: "Phone", v: "+91 8588080901" },
-                { k: "Email", v: "info@bxim.in" },
-                { k: "Headquarters", v: "New Delhi, India" },
-              ].map(({ k, v }) => (
-                <div key={k} className="flex justify-between border-b border-border/40 pb-3">
-                  <span className="text-muted-foreground">{k}</span>
-                  <span className="font-medium text-right">{v}</span>
+      {/* Principles */}
+      <section className="bg-mist py-20">
+        <div className="container-site">
+          <SectionHeader eyebrow="How we work" title="Four principles behind every engagement." />
+          <div className="mt-12 grid gap-5 md:grid-cols-2">
+            {principles.map((p, i) => (
+              <Reveal key={p.t} delay={(i % 2) * 0.06}>
+                <div className="flex h-full gap-4 rounded-lg border border-border bg-white p-6">
+                  <Check className="mt-1 h-5 w-5 shrink-0 text-success" />
+                  <div>
+                    <h3 className="text-lg font-bold">{p.t}</h3>
+                    <p className="mt-1 leading-relaxed text-muted-foreground">{p.d}</p>
+                  </div>
                 </div>
-              ))}
-              <div className="md:col-span-2 flex justify-between border-b border-border/40 pb-3">
-                <span className="text-muted-foreground">Registered Address</span>
-                <span className="font-medium text-right">JP Gupta, 74, Krishna Nagar, Anarkali Colony South,<br />New Delhi, East Delhi, Delhi – 110051</span>
-              </div>
-            </div>
-            <div className="mt-10 text-center">
-              <Link to="/book-consultation" className="inline-flex items-center gap-2 px-7 py-3.5 bg-gradient-cyan text-accent-foreground font-semibold rounded-xl hover:shadow-glow transition-all text-sm">
-                Book a Consultation <ArrowRight className="w-4 h-4" />
-              </Link>
-            </div>
+              </Reveal>
+            ))}
           </div>
-        </motion.div>
+        </div>
+      </section>
+
+      {/* Company details */}
+      <section className="container-site py-20">
+        <SectionHeader eyebrow="Company details" title="Registered in India, operating in India and the United States." />
+        <div className="mt-10 grid gap-5 md:grid-cols-3">
+          {OFFICES.map((o, i) => (
+            <Reveal key={o.key} delay={i * 0.06}>
+              <address className="h-full rounded-lg border border-border bg-white p-6 not-italic">
+                <span className="eyebrow">{o.label}</span>
+                <span className="mt-3 block font-semibold text-navy">{o.key === "us" ? COMPANY.usLegalName : COMPANY.legalName}</span>
+                <span className="mt-2 block text-sm leading-relaxed text-muted-foreground">
+                  {o.lines.map((l) => <span key={l} className="block">{l}</span>)}
+                </span>
+              </address>
+            </Reveal>
+          ))}
+        </div>
+        <Reveal delay={0.1}>
+          <dl className="mt-8 grid gap-x-10 gap-y-3 rounded-lg border border-border bg-mist p-6 text-sm sm:grid-cols-2">
+            {[
+              ["Legal name", COMPANY.legalName],
+              ["CIN", COMPANY.cin],
+              ["GSTIN", COMPANY.gstin],
+              ["US entity", COMPANY.usLegalName],
+              ["Sales", COMPANY.salesEmail],
+              ["General", COMPANY.email],
+            ].map(([k, v]) => (
+              <div key={k} className="flex justify-between gap-4 border-b border-border pb-2">
+                <dt className="text-muted-foreground">{k}</dt>
+                <dd className="text-right font-medium text-navy">{v}</dd>
+              </div>
+            ))}
+          </dl>
+        </Reveal>
+        <div className="mt-10 flex flex-wrap gap-3">
+          <Link to="/pilot" className="btn-action">Start free support pilot <ArrowRight className="h-4 w-4" /></Link>
+          <Link to="/book-consultation" className="btn-outline">Book a security consultation</Link>
+        </div>
       </section>
     </PageShell>
   );

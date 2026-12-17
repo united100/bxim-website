@@ -14,7 +14,9 @@ import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as ServicesRouteImport } from './routes/services'
 import { Route as RefundPolicyRouteImport } from './routes/refund-policy'
 import { Route as PrivacyPolicyRouteImport } from './routes/privacy-policy'
+import { Route as PilotRouteImport } from './routes/pilot'
 import { Route as IsoAuditRouteImport } from './routes/iso-audit'
+import { Route as CustomerSupportRouteImport } from './routes/customer-support'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as CloudSecurityRouteImport } from './routes/cloud-security'
 import { Route as BookConsultationRouteImport } from './routes/book-consultation'
@@ -56,9 +58,19 @@ const PrivacyPolicyRoute = PrivacyPolicyRouteImport.update({
   path: '/privacy-policy',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PilotRoute = PilotRouteImport.update({
+  id: '/pilot',
+  path: '/pilot',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const IsoAuditRoute = IsoAuditRouteImport.update({
   id: '/iso-audit',
   path: '/iso-audit',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CustomerSupportRoute = CustomerSupportRouteImport.update({
+  id: '/customer-support',
+  path: '/customer-support',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ContactRoute = ContactRouteImport.update({
@@ -146,7 +158,9 @@ export interface FileRoutesByFullPath {
   '/book-consultation': typeof BookConsultationRoute
   '/cloud-security': typeof CloudSecurityRoute
   '/contact': typeof ContactRoute
+  '/customer-support': typeof CustomerSupportRoute
   '/iso-audit': typeof IsoAuditRoute
+  '/pilot': typeof PilotRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
   '/refund-policy': typeof RefundPolicyRoute
   '/services': typeof ServicesRoute
@@ -167,7 +181,9 @@ export interface FileRoutesByTo {
   '/book-consultation': typeof BookConsultationRoute
   '/cloud-security': typeof CloudSecurityRoute
   '/contact': typeof ContactRoute
+  '/customer-support': typeof CustomerSupportRoute
   '/iso-audit': typeof IsoAuditRoute
+  '/pilot': typeof PilotRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
   '/refund-policy': typeof RefundPolicyRoute
   '/services': typeof ServicesRoute
@@ -191,7 +207,9 @@ export interface FileRoutesById {
   '/book-consultation': typeof BookConsultationRoute
   '/cloud-security': typeof CloudSecurityRoute
   '/contact': typeof ContactRoute
+  '/customer-support': typeof CustomerSupportRoute
   '/iso-audit': typeof IsoAuditRoute
+  '/pilot': typeof PilotRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
   '/refund-policy': typeof RefundPolicyRoute
   '/services': typeof ServicesRoute
@@ -216,7 +234,9 @@ export interface FileRouteTypes {
     | '/book-consultation'
     | '/cloud-security'
     | '/contact'
+    | '/customer-support'
     | '/iso-audit'
+    | '/pilot'
     | '/privacy-policy'
     | '/refund-policy'
     | '/services'
@@ -237,7 +257,9 @@ export interface FileRouteTypes {
     | '/book-consultation'
     | '/cloud-security'
     | '/contact'
+    | '/customer-support'
     | '/iso-audit'
+    | '/pilot'
     | '/privacy-policy'
     | '/refund-policy'
     | '/services'
@@ -260,7 +282,9 @@ export interface FileRouteTypes {
     | '/book-consultation'
     | '/cloud-security'
     | '/contact'
+    | '/customer-support'
     | '/iso-audit'
+    | '/pilot'
     | '/privacy-policy'
     | '/refund-policy'
     | '/services'
@@ -284,7 +308,9 @@ export interface RootRouteChildren {
   BookConsultationRoute: typeof BookConsultationRoute
   CloudSecurityRoute: typeof CloudSecurityRoute
   ContactRoute: typeof ContactRoute
+  CustomerSupportRoute: typeof CustomerSupportRoute
   IsoAuditRoute: typeof IsoAuditRoute
+  PilotRoute: typeof PilotRoute
   PrivacyPolicyRoute: typeof PrivacyPolicyRoute
   RefundPolicyRoute: typeof RefundPolicyRoute
   ServicesRoute: typeof ServicesRoute
@@ -329,11 +355,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PrivacyPolicyRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/pilot': {
+      id: '/pilot'
+      path: '/pilot'
+      fullPath: '/pilot'
+      preLoaderRoute: typeof PilotRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/iso-audit': {
       id: '/iso-audit'
       path: '/iso-audit'
       fullPath: '/iso-audit'
       preLoaderRoute: typeof IsoAuditRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/customer-support': {
+      id: '/customer-support'
+      path: '/customer-support'
+      fullPath: '/customer-support'
+      preLoaderRoute: typeof CustomerSupportRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/contact': {
@@ -483,7 +523,9 @@ const rootRouteChildren: RootRouteChildren = {
   BookConsultationRoute: BookConsultationRoute,
   CloudSecurityRoute: CloudSecurityRoute,
   ContactRoute: ContactRoute,
+  CustomerSupportRoute: CustomerSupportRoute,
   IsoAuditRoute: IsoAuditRoute,
+  PilotRoute: PilotRoute,
   PrivacyPolicyRoute: PrivacyPolicyRoute,
   RefundPolicyRoute: RefundPolicyRoute,
   ServicesRoute: ServicesRoute,

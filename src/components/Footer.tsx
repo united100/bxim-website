@@ -1,105 +1,121 @@
 import { Link } from "@tanstack/react-router";
-import { Phone, MapPin, Mail, MessageCircle } from "lucide-react";
+import { Mail, Phone, MessageCircle } from "lucide-react";
 import { BximWordmark } from "@/components/BximWordmark";
+import { COMPANY, OFFICES } from "@/lib/site";
 
-const services = [
-  { to: "/services", label: "All Services" },
-  { to: "/iso-audit", label: "ISO Audit Support" },
-  { to: "/cloud-security", label: "AWS Cloud Security" },
-  { to: "/services", label: "Web App Security" },
-  { to: "/services", label: "Infrastructure Review" },
-];
+const supportLinks = [
+  { to: "/customer-support", label: "24/7 Customer Support" },
+  { to: "/customer-support", hash: "pricing", label: "Pricing" },
+  { to: "/pilot", label: "Free 14-day pilot" },
+] as const;
 
-const company = [
-  { to: "/about", label: "About Us" },
-  { to: "/blog", label: "Blog" },
+const securityLinks = [
+  { to: "/services", label: "All security services" },
+  { to: "/iso-audit", label: "ISO 27001 audit support" },
+  { to: "/cloud-security", label: "AWS cloud security" },
+  { to: "/services", hash: "web-application-security", label: "Web application security" },
+  { to: "/services", hash: "infrastructure-review", label: "Infrastructure review" },
+  { to: "/book-consultation", label: "Book a consultation" },
+] as const;
+
+const companyLinks = [
+  { to: "/about", label: "About BXIM" },
+  { to: "/blog", label: "Insights" },
   { to: "/contact", label: "Contact" },
-  { to: "/book-consultation", label: "Book Consultation" },
-];
+] as const;
 
 export function Footer() {
   return (
-    <footer className="border-t border-border mt-0 bg-secondary/55">
-      <div className="max-w-7xl mx-auto px-6 py-16 grid md:grid-cols-4 gap-10">
-        {/* Brand */}
-        <div className="md:col-span-2">
-          <Link to="/" className="inline-flex mb-5">
-            <BximWordmark height={78} className="w-[140px]" />
-          </Link>
-          <p className="text-sm text-muted-foreground max-w-sm leading-relaxed">
-            BXIM Consultancy Private Limited — enterprise cybersecurity advisory,
-            ISO 27001 audit support, AWS cloud security review, and web application
-            security for modern digital businesses.
+    <footer className="bg-navy text-slate-300">
+      <div className="container-site grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-12">
+        <div className="lg:col-span-4">
+          <BximWordmark tone="card" height={56} />
+          <p className="mt-5 max-w-sm text-sm leading-relaxed text-slate-400">
+            Secure customer support and cybersecurity for growing brands. Customer data handled by an
+            ISO/IEC 27001 certified, DPDP compliant team.
           </p>
-          <div className="mt-5 space-y-1.5 text-xs text-muted-foreground">
-            <p><span className="text-foreground/70 font-medium">CIN:</span> U72900DL2023PTC409614</p>
-            <p><span className="text-foreground/70 font-medium">GSTIN:</span> 07AALCB3545M1ZB</p>
-          </div>
-
-          {/* WhatsApp CTA */}
-          <a
-            href="https://wa.me/918588080901"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-6 inline-flex items-center gap-2.5 px-4 py-2.5 rounded-lg bg-primary/10 border border-primary/25 text-primary text-sm font-semibold hover:bg-primary/15 transition-colors"
-          >
-            <MessageCircle className="w-4 h-4" />
-            WhatsApp Us
-          </a>
-        </div>
-
-        {/* Services */}
-        <div>
-          <h4 className="text-xs font-semibold text-foreground mb-5 uppercase tracking-widest">Services</h4>
-          <ul className="space-y-2.5 text-sm text-muted-foreground">
-            {services.map((s) => (
-              <li key={s.label}>
-                <Link to={s.to} className="hover:text-accent transition-colors">{s.label}</Link>
+          <ul className="mt-5 flex flex-wrap gap-2">
+            {COMPANY.credentials.map((c) => (
+              <li key={c} className="rounded border border-white/15 px-2 py-1 text-xs text-slate-300">
+                {c}
               </li>
             ))}
           </ul>
         </div>
 
-        {/* Company + Contact */}
-        <div>
-          <h4 className="text-xs font-semibold text-foreground mb-5 uppercase tracking-widest">Company</h4>
-          <ul className="space-y-2.5 text-sm text-muted-foreground mb-8">
-            {company.map((c) => (
-              <li key={c.label}>
-                <Link to={c.to} className="hover:text-accent transition-colors">{c.label}</Link>
-              </li>
-            ))}
-          </ul>
-
-          <h4 className="text-xs font-semibold text-foreground mb-4 uppercase tracking-widest">Contact</h4>
-          <ul className="space-y-2.5 text-xs text-muted-foreground">
-            <li className="flex items-start gap-2">
-              <Phone className="w-3.5 h-3.5 mt-0.5 text-accent shrink-0" />
-              <a href="tel:+918588080901" className="hover:text-accent transition-colors">+91 8588080901</a>
+        <FooterCol title="Customer Support" links={supportLinks} className="lg:col-span-2" />
+        <FooterCol title="Security" links={securityLinks} className="lg:col-span-3" />
+        <div className="lg:col-span-3">
+          <FooterCol title="Company" links={companyLinks} />
+          <ul className="mt-6 space-y-2.5 text-sm">
+            <li>
+              <a href={`mailto:${COMPANY.salesEmail}`} className="inline-flex items-center gap-2 hover:text-white">
+                <Mail className="h-4 w-4 text-brand" /> {COMPANY.salesEmail}
+              </a>
             </li>
-            <li className="flex items-start gap-2">
-              <Mail className="w-3.5 h-3.5 mt-0.5 text-accent shrink-0" />
-              <a href="mailto:info@bxim.in" className="hover:text-accent transition-colors">info@bxim.in</a>
+            <li>
+              <a href={`mailto:${COMPANY.email}`} className="inline-flex items-center gap-2 hover:text-white">
+                <Mail className="h-4 w-4 text-brand" /> {COMPANY.email}
+              </a>
             </li>
-            <li className="flex items-start gap-2">
-              <MapPin className="w-3.5 h-3.5 mt-0.5 text-accent shrink-0" />
-              <span>New Delhi, India</span>
+            <li>
+              <a href={COMPANY.phoneHref} className="inline-flex items-center gap-2 hover:text-white">
+                <Phone className="h-4 w-4 text-brand" /> {COMPANY.phone}
+              </a>
+            </li>
+            <li>
+              <a href={COMPANY.whatsapp} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 hover:text-white">
+                <MessageCircle className="h-4 w-4 text-brand" /> WhatsApp
+              </a>
             </li>
           </ul>
         </div>
       </div>
 
-      {/* Bottom bar */}
-      <div className="border-t border-border/40 py-5 px-6">
-        <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-muted-foreground">
-          <span>© {new Date().getFullYear()} BXIM Consultancy Private Limited. All rights reserved.</span>
-          <div className="flex items-center gap-5">
-            <Link to="/privacy-policy" className="hover:text-accent transition-colors">Privacy Policy</Link>
-            <Link to="/refund-policy" className="hover:text-accent transition-colors">Refund Policy</Link>
-            <Link to="/terms" className="hover:text-accent transition-colors">Terms</Link>
-          </div>
+      <div className="border-t border-white/10">
+        <div className="container-site grid gap-6 py-8 text-xs text-slate-400 md:grid-cols-3">
+          {OFFICES.map((o) => (
+            <address key={o.key} className="not-italic leading-relaxed">
+              <span className="mb-1 block font-semibold uppercase tracking-wider text-slate-300">{o.label}</span>
+              {o.lines.map((l) => (
+                <span key={l} className="block">{l}</span>
+              ))}
+            </address>
+          ))}
+        </div>
+      </div>
+
+      <div className="border-t border-white/10">
+        <div className="container-site flex flex-col gap-3 py-6 text-xs text-slate-400 md:flex-row md:items-center md:justify-between">
+          <p>
+            © {new Date().getFullYear()} {COMPANY.legalName} · CIN {COMPANY.cin} · GSTIN {COMPANY.gstin}
+          </p>
+          <nav className="flex gap-5" aria-label="Legal">
+            <Link to="/privacy-policy" className="hover:text-white">Privacy</Link>
+            <Link to="/refund-policy" className="hover:text-white">Refunds</Link>
+            <Link to="/terms" className="hover:text-white">Terms</Link>
+          </nav>
         </div>
       </div>
     </footer>
+  );
+}
+
+type FooterLink = { to: string; label: string; hash?: string };
+
+function FooterCol({ title, links, className }: { title: string; links: readonly FooterLink[]; className?: string }) {
+  return (
+    <div className={className}>
+      <h3 className="mb-4 text-sm font-semibold text-white" style={{ color: "#fff" }}>{title}</h3>
+      <ul className="space-y-2.5 text-sm">
+        {links.map((l) => (
+          <li key={l.label}>
+            <Link to={l.to} hash={l.hash} className="hover:text-white">
+              {l.label}
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }

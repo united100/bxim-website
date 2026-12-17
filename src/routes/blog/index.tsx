@@ -7,7 +7,10 @@ import { format } from "date-fns";
 
 export const Route = createFileRoute("/blog/")({
   head: () => ({
+    links: [{ rel: "canonical", href: "https://www.bxim.in/blog" }],
     meta: [
+      { property: "og:url", content: "https://www.bxim.in/blog" },
+      { property: "og:image", content: "https://www.bxim.in/brand/og-default.png" },
       { title: "Cybersecurity Blog — BXIM Consultancy" },
       {
         name: "description",
@@ -34,8 +37,8 @@ function Blog() {
   return (
     <PageShell>
       <PageHero
-        eyebrow="Blog"
-        title="Cybersecurity insights & guidance."
+        eyebrow="Insights"
+        title="Insights on customer support and cybersecurity."
         subtitle="Practical articles on ISO audits, cloud security, web application security, and compliance."
       />
 

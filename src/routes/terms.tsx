@@ -3,7 +3,10 @@ import { PageShell, PageHero } from "@/components/PageShell";
 
 export const Route = createFileRoute("/terms")({
   head: () => ({
+    links: [{ rel: "canonical", href: "https://www.bxim.in/terms" }],
     meta: [
+      { property: "og:url", content: "https://www.bxim.in/terms" },
+      { property: "og:image", content: "https://www.bxim.in/brand/og-default.png" },
       { title: "Terms & Conditions — BXIM Consultancy" },
       { name: "description", content: "Terms and Conditions governing the use of BXIM Consultancy's website and professional cybersecurity services." },
       { property: "og:title", content: "Terms & Conditions — BXIM Consultancy" },

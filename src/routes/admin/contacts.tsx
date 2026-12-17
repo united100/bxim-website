@@ -65,6 +65,11 @@ function ContactsPage() {
                         <Building2 className="w-3 h-3" /> {c.company}
                       </span>
                     )}
+                    {c.need && (
+                      <span className="text-xs bg-navy text-white px-2 py-0.5 rounded-full">
+                        {c.need === "support" ? "Customer support" : c.need === "security" ? "Security" : "Other"}
+                      </span>
+                    )}
                     {c.service && (
                       <span className="text-xs bg-accent/10 text-accent border border-accent/20 px-2 py-0.5 rounded-full">
                         {c.service}
@@ -96,6 +101,15 @@ function ContactsPage() {
                       <Calendar className="w-4 h-4 shrink-0" />
                       Preferred date: <span className="text-foreground">{c.preferred_date}</span>
                     </p>
+                  )}
+                  {(c.website || c.ticket_volume || c.channels?.length || c.helpdesk || c.source) && (
+                    <dl className="grid grid-cols-1 gap-x-6 gap-y-1 text-sm sm:grid-cols-2">
+                      {c.website && (<><dt className="text-muted-foreground">Website</dt><dd className="text-foreground">{c.website}</dd></>)}
+                      {c.ticket_volume && (<><dt className="text-muted-foreground">Monthly tickets</dt><dd className="text-foreground">{c.ticket_volume}</dd></>)}
+                      {c.channels?.length ? (<><dt className="text-muted-foreground">Channels</dt><dd className="text-foreground">{c.channels.join(", ")}</dd></>) : null}
+                      {c.helpdesk && (<><dt className="text-muted-foreground">Helpdesk</dt><dd className="text-foreground">{c.helpdesk}</dd></>)}
+                      {c.source && (<><dt className="text-muted-foreground">Source</dt><dd className="text-foreground break-all">{c.source}</dd></>)}
+                    </dl>
                   )}
                   <div>
                     <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-1">Message</p>

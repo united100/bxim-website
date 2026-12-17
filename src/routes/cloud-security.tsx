@@ -8,7 +8,10 @@ import { PageShell, PageHero } from "@/components/PageShell";
 
 export const Route = createFileRoute("/cloud-security")({
   head: () => ({
+    links: [{ rel: "canonical", href: "https://www.bxim.in/cloud-security" }],
     meta: [
+      { property: "og:url", content: "https://www.bxim.in/cloud-security" },
+      { property: "og:image", content: "https://www.bxim.in/brand/og-default.png" },
       { title: "AWS Cloud Security Review — BXIM Consultancy" },
       { name: "description", content: "AWS cloud security assessment: IAM hardening, S3 review, VPC security, and Well-Architected posture review by OSCP-certified experts." },
       { property: "og:title", content: "AWS Cloud Security Review — BXIM" },
@@ -141,7 +144,6 @@ function CloudSecurity() {
               transition={{ delay: i * 0.1 }}
               className="glass rounded-2xl p-7 relative"
             >
-              <span className="absolute top-3 right-4 text-5xl font-display font-bold text-accent/8 pointer-events-none select-none">{p.n}</span>
               <div className="w-10 h-10 rounded-xl bg-accent/10 border border-accent/25 flex items-center justify-center mb-5">
                 <span className="text-sm font-display font-bold text-accent">{p.n}</span>
               </div>

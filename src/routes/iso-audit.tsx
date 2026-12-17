@@ -8,7 +8,10 @@ import { PageShell, PageHero } from "@/components/PageShell";
 
 export const Route = createFileRoute("/iso-audit")({
   head: () => ({
+    links: [{ rel: "canonical", href: "https://www.bxim.in/iso-audit" }],
     meta: [
+      { property: "og:url", content: "https://www.bxim.in/iso-audit" },
+      { property: "og:image", content: "https://www.bxim.in/brand/og-default.png" },
       { title: "ISO 27001 Audit Support & Compliance — BXIM Consultancy" },
       { name: "description", content: "ISO 27001 audit consultant in India. Gap assessment, security policy guidance, risk review, documentation, and audit preparation for growing businesses." },
       { property: "og:title", content: "ISO 27001 Audit Support — BXIM Consultancy India" },
@@ -159,7 +162,6 @@ function ISO() {
               transition={{ delay: i * 0.1 }}
               className="glass rounded-2xl p-7 relative"
             >
-              <span className="absolute top-3 right-4 text-5xl font-display font-bold text-accent/8 pointer-events-none select-none">{p.n}</span>
               <div className="w-10 h-10 rounded-xl bg-accent/10 border border-accent/25 flex items-center justify-center mb-5">
                 <span className="text-sm font-display font-bold text-accent">{p.n}</span>
               </div>

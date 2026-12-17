@@ -8,11 +8,14 @@ import { PageShell, PageHero } from "@/components/PageShell";
 
 export const Route = createFileRoute("/services")({
   head: () => ({
+    links: [{ rel: "canonical", href: "https://www.bxim.in/services" }],
     meta: [
+      { property: "og:url", content: "https://www.bxim.in/services" },
+      { property: "og:image", content: "https://www.bxim.in/brand/og-default.png" },
       { title: "Cybersecurity Services — BXIM Consultancy" },
       { name: "description", content: "ISO audit support, web application security review, AWS cloud security, infrastructure review, monitoring, and compliance documentation services." },
       { property: "og:title", content: "Cybersecurity Services — BXIM" },
-      { property: "og:description", content: "Full-spectrum security advisory and technical review services from an OSCP-certified team." },
+      { property: "og:description", content: "Full-spectrum security advisory and technical review services from an OSCP-led, ISO/IEC 27001 certified team." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -21,6 +24,14 @@ export const Route = createFileRoute("/services")({
 });
 
 const services = [
+  {
+    icon: FileText,
+    title: "DPDP Act Compliance",
+    overview: "Readiness programmes for India's Digital Personal Data Protection Act.",
+    deliverables: ["Personal data inventory", "Consent & notice review", "Vendor and processor assessment", "Breach response playbook"],
+    benefits: ["Avoid regulatory penalties", "Customer trust", "Audit-ready evidence"],
+    to: null,
+  },
   {
     icon: FileCheck,
     title: "ISO Audit Readiness Support",
@@ -47,6 +58,7 @@ const services = [
   },
   {
     icon: Code2,
+    id: "web-application-security",
     title: "Web Application Security Review",
     overview: "Manual and tool-assisted review aligned with OWASP Top 10.",
     deliverables: ["OWASP-aligned findings", "Authentication & API review", "Business logic testing", "Severity-rated report"],
@@ -55,6 +67,7 @@ const services = [
   },
   {
     icon: Server,
+    id: "infrastructure-review",
     title: "Infrastructure Security Review",
     overview: "Network, server, and infrastructure hardening with prioritized remediation.",
     deliverables: ["Network topology review", "Server configuration audit", "Firewall & ACL assessment", "Hardening checklist"],
@@ -109,11 +122,12 @@ function Services() {
           {services.map((s, i) => (
             <motion.div
               key={s.title}
+              id={"id" in s ? (s as { id?: string }).id : undefined}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: i * 0.05 }}
-              className="group glass rounded-2xl p-7 hover:border-accent/35 hover:shadow-glow transition-all duration-300 flex flex-col"
+              className="scroll-mt-24 group glass rounded-2xl p-7 hover:border-accent/35 hover:shadow-glow transition-all duration-300 flex flex-col"
             >
               <div className="w-12 h-12 rounded-xl bg-gradient-cyan-soft border border-accent/20 flex items-center justify-center mb-5 group-hover:border-accent/40 transition-colors">
                 <s.icon className="w-5.5 h-5.5 text-accent" />

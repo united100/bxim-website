@@ -248,10 +248,11 @@ export const getContacts = createServerFn()
 });
 
 export const submitContact = createServerFn({ method: "POST" })
-  .inputValidator((data: Omit<ContactSubmission, "id" | "created_at">) => contactSchema.parse(data))
+  .inputValidator((data: z.input<typeof contactSchema>) => contactSchema.parse(data))
   .handler(async ({ data }): Promise<void> => {
+    const { company_url: _honeypot, ...fields } = data;
     const item: ContactSubmission = {
-      ...data,
+      ...fields,
       id: crypto.randomUUID(),
       created_at: new Date().toISOString(),
     };
@@ -276,4 +277,12 @@ const contactSchema = z.object({
   service: z.string().trim().max(100),
   message: z.string().trim().min(1).max(3000),
   preferred_date: z.string().trim().max(30),
+  need: z.enum(["support", "security", "other"]),
+  website: z.string().trim().max(200).optional(),
+  ticket_volume: z.string().trim().max(40).optional(),
+  channels: z.array(z.enum(["email", "chat", "tickets", "social"])).max(4).optional(),
+  helpdesk: z.string().trim().max(80).optional(),
+  source: z.string().trim().max(300).optional(),
+  // Honeypot: real visitors never fill this hidden field.
+  company_url: z.string().max(0).optional(),
 });
