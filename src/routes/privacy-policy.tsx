@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { PageShell, PageHero } from "@/components/PageShell";
+import { H2, H3, P, UL, LI, A, LegalLayout, legalBox } from "@/components/Legal";
 
 export const Route = createFileRoute("/privacy-policy")({
   head: () => ({
@@ -19,25 +20,6 @@ export const Route = createFileRoute("/privacy-policy")({
 });
 
 /* ─── shared prose helpers ─── */
-const H2 = ({ children }: { children: React.ReactNode }) => (
-  <h2 className="text-2xl font-display font-bold text-foreground mt-14 mb-4 pb-3 border-b border-border/40">
-    {children}
-  </h2>
-);
-const H3 = ({ children }: { children: React.ReactNode }) => (
-  <h3 className="text-lg font-display font-semibold text-foreground mt-7 mb-3">{children}</h3>
-);
-const P = ({ children }: { children: React.ReactNode }) => (
-  <p className="text-muted-foreground leading-relaxed mb-4">{children}</p>
-);
-const UL = ({ children }: { children: React.ReactNode }) => (
-  <ul className="list-disc list-outside ml-5 space-y-2 text-muted-foreground leading-relaxed mb-4">{children}</ul>
-);
-const LI = ({ children }: { children: React.ReactNode }) => <li>{children}</li>;
-const A  = ({ href, children }: { href: string; children: React.ReactNode }) => (
-  <a href={href} className="text-accent underline underline-offset-2 hover:opacity-80">{children}</a>
-);
-
 function Privacy() {
   return (
     <PageShell>
@@ -47,30 +29,30 @@ function Privacy() {
         subtitle="How BXIM Consultancy Private Limited collects, uses, stores, and protects your personal information."
       />
 
-      <section className="max-w-3xl mx-auto px-6 py-16">
+      <LegalLayout current="/privacy-policy">
         {/* Meta */}
-        <div className="glass rounded-xl px-6 py-4 mb-10 flex flex-wrap gap-6 text-sm">
+        <div className={`${legalBox} px-6 py-4 mb-10 flex flex-wrap gap-6 text-sm`}>
           <div>
             <span className="text-muted-foreground">Effective date:</span>{" "}
-            <span className="font-medium text-foreground">22 May 2025</span>
+            <span className="font-medium text-navy">22 May 2025</span>
           </div>
           <div>
             <span className="text-muted-foreground">Last updated:</span>{" "}
-            <span className="font-medium text-foreground">22 May 2025</span>
+            <span className="font-medium text-navy">22 May 2025</span>
           </div>
           <div>
             <span className="text-muted-foreground">Version:</span>{" "}
-            <span className="font-medium text-foreground">1.0</span>
+            <span className="font-medium text-navy">1.0</span>
           </div>
         </div>
 
         {/* 1 */}
         <H2>1. Introduction</H2>
         <P>
-          BXIM Consultancy Private Limited (<strong className="text-foreground">"BXIM"</strong>, <strong className="text-foreground">"we"</strong>, <strong className="text-foreground">"us"</strong>, or <strong className="text-foreground">"our"</strong>), a company incorporated under the Companies Act, 2013, with CIN <strong className="text-foreground">U72900DL2023PTC409614</strong> and GSTIN <strong className="text-foreground">07AALCB3545M1ZB</strong>, registered at JP Gupta, 74, Krishna Nagar, Anarkali Colony South, New Delhi — 110051, India, is committed to safeguarding the privacy of every individual who visits our website or engages with our services.
+          BXIM Consultancy Private Limited (<strong className="text-navy">"BXIM"</strong>, <strong className="text-navy">"we"</strong>, <strong className="text-navy">"us"</strong>, or <strong className="text-navy">"our"</strong>), a company incorporated under the Companies Act, 2013, with CIN <strong className="text-navy">U72900DL2023PTC409614</strong> and GSTIN <strong className="text-navy">07AALCB3545M1ZB</strong>, registered at JP Gupta, 74, Krishna Nagar, Anarkali Colony South, New Delhi — 110051, India, is committed to safeguarding the privacy of every individual who visits our website or engages with our services.
         </P>
         <P>
-          This Privacy Policy explains what personal data we collect, why we collect it, how we use and protect it, and the rights you have regarding your data. This policy applies to our website at <strong className="text-foreground">bxim.in</strong> and all services provided by BXIM Consultancy.
+          This Privacy Policy explains what personal data we collect, why we collect it, how we use and protect it, and the rights you have regarding your data. This policy applies to our website at <strong className="text-navy">bxim.in</strong> and all services provided by BXIM Consultancy.
         </P>
         <P>
           By using our website or contacting us, you acknowledge that you have read, understood, and agreed to this Privacy Policy. If you do not agree, please discontinue using our website or services.
@@ -100,20 +82,20 @@ function Privacy() {
         </UL>
         <P>The categories of personal data collected include:</P>
         <UL>
-          <LI><strong className="text-foreground">Identity data:</strong> Full name, job title, designation</LI>
-          <LI><strong className="text-foreground">Contact data:</strong> Email address, phone number, WhatsApp number</LI>
-          <LI><strong className="text-foreground">Business data:</strong> Company name, industry, company size, website URL</LI>
-          <LI><strong className="text-foreground">Engagement data:</strong> Service requirements, security concerns, preferred consultation date and time</LI>
-          <LI><strong className="text-foreground">Communication data:</strong> Content of emails, messages, and meeting notes</LI>
-          <LI><strong className="text-foreground">Financial data:</strong> Invoice and payment details (processed via third-party payment processors; we do not store card or bank account numbers)</LI>
+          <LI><strong className="text-navy">Identity data:</strong> Full name, job title, designation</LI>
+          <LI><strong className="text-navy">Contact data:</strong> Email address, phone number, WhatsApp number</LI>
+          <LI><strong className="text-navy">Business data:</strong> Company name, industry, company size, website URL</LI>
+          <LI><strong className="text-navy">Engagement data:</strong> Service requirements, security concerns, preferred consultation date and time</LI>
+          <LI><strong className="text-navy">Communication data:</strong> Content of emails, messages, and meeting notes</LI>
+          <LI><strong className="text-navy">Financial data:</strong> Invoice and payment details (processed via third-party payment processors; we do not store card or bank account numbers)</LI>
         </UL>
 
         <H3>3.2 Information Collected Automatically</H3>
         <P>When you visit our website, we may automatically collect:</P>
         <UL>
-          <LI><strong className="text-foreground">Technical data:</strong> IP address, browser type, browser version, device type, operating system</LI>
-          <LI><strong className="text-foreground">Usage data:</strong> Pages visited, time spent on pages, referring URLs, links clicked</LI>
-          <LI><strong className="text-foreground">Cookie data:</strong> As described in Section 9 of this policy</LI>
+          <LI><strong className="text-navy">Technical data:</strong> IP address, browser type, browser version, device type, operating system</LI>
+          <LI><strong className="text-navy">Usage data:</strong> Pages visited, time spent on pages, referring URLs, links clicked</LI>
+          <LI><strong className="text-navy">Cookie data:</strong> As described in Section 9 of this policy</LI>
         </UL>
 
         <H3>3.3 Sensitive Personal Data or Information (SPDI)</H3>
@@ -125,13 +107,13 @@ function Privacy() {
         <H2>4. How We Use Your Information</H2>
         <P>We use collected personal data for the following lawful purposes:</P>
         <UL>
-          <LI><strong className="text-foreground">Service delivery:</strong> To respond to enquiries, deliver contracted security consulting services, and fulfil engagement obligations</LI>
-          <LI><strong className="text-foreground">Consultation scheduling:</strong> To book, confirm, and manage consultation appointments</LI>
-          <LI><strong className="text-foreground">Communications:</strong> To send service-related communications, updates, and reports</LI>
-          <LI><strong className="text-foreground">Legal compliance:</strong> To maintain records required under Indian law, including the Companies Act and GST regulations</LI>
-          <LI><strong className="text-foreground">Security and fraud prevention:</strong> To protect our website, systems, and users from unauthorized access</LI>
-          <LI><strong className="text-foreground">Website improvement:</strong> To understand how visitors use our website and improve content and user experience</LI>
-          <LI><strong className="text-foreground">Marketing (with consent):</strong> To send service updates or cybersecurity insights where you have given explicit consent; you may withdraw consent at any time</LI>
+          <LI><strong className="text-navy">Service delivery:</strong> To respond to enquiries, deliver contracted security consulting services, and fulfil engagement obligations</LI>
+          <LI><strong className="text-navy">Consultation scheduling:</strong> To book, confirm, and manage consultation appointments</LI>
+          <LI><strong className="text-navy">Communications:</strong> To send service-related communications, updates, and reports</LI>
+          <LI><strong className="text-navy">Legal compliance:</strong> To maintain records required under Indian law, including the Companies Act and GST regulations</LI>
+          <LI><strong className="text-navy">Security and fraud prevention:</strong> To protect our website, systems, and users from unauthorized access</LI>
+          <LI><strong className="text-navy">Website improvement:</strong> To understand how visitors use our website and improve content and user experience</LI>
+          <LI><strong className="text-navy">Marketing (with consent):</strong> To send service updates or cybersecurity insights where you have given explicit consent; you may withdraw consent at any time</LI>
         </UL>
         <P>
           We process your personal data only where we have a lawful basis to do so: performance of a contract, compliance with a legal obligation, legitimate interests, or your explicit consent.
@@ -150,11 +132,11 @@ function Privacy() {
           We share personal data only with trusted third-party service providers who assist us in operating our website and delivering services, strictly on a need-to-know basis and under data processing terms:
         </P>
         <UL>
-          <LI><strong className="text-foreground">Calendly Inc.:</strong> For scheduling consultations. Calendly's own Privacy Policy applies to data processed through their platform.</LI>
-          <LI><strong className="text-foreground">Google (Workspace):</strong> For email (Gmail), maps, and productivity tools. Google's Privacy Policy governs data processed through their services.</LI>
-          <LI><strong className="text-foreground">WhatsApp Business (Meta):</strong> For client communications where initiated by the client. Meta's Privacy Policy applies.</LI>
-          <LI><strong className="text-foreground">Payment processors:</strong> For invoicing and payment collection. Payment processors operate under their own PCI-DSS compliance obligations.</LI>
-          <LI><strong className="text-foreground">Cloud hosting / CDN providers:</strong> For website hosting and performance. Data is stored on secure, reputable infrastructure.</LI>
+          <LI><strong className="text-navy">Calendly Inc.:</strong> For scheduling consultations. Calendly's own Privacy Policy applies to data processed through their platform.</LI>
+          <LI><strong className="text-navy">Google (Workspace):</strong> For email (Gmail), maps, and productivity tools. Google's Privacy Policy governs data processed through their services.</LI>
+          <LI><strong className="text-navy">WhatsApp Business (Meta):</strong> For client communications where initiated by the client. Meta's Privacy Policy applies.</LI>
+          <LI><strong className="text-navy">Payment processors:</strong> For invoicing and payment collection. Payment processors operate under their own PCI-DSS compliance obligations.</LI>
+          <LI><strong className="text-navy">Cloud hosting / CDN providers:</strong> For website hosting and performance. Data is stored on secure, reputable infrastructure.</LI>
         </UL>
 
         <H3>5.3 Legal Disclosure</H3>
@@ -171,10 +153,10 @@ function Privacy() {
         <H2>6. Data Retention</H2>
         <P>We retain personal data for as long as necessary for the purposes for which it was collected:</P>
         <UL>
-          <LI><strong className="text-foreground">Enquiry and contact data:</strong> Up to 12 months after the enquiry, unless it converts to an engagement</LI>
-          <LI><strong className="text-foreground">Client engagement data:</strong> 7 years from the end of the engagement, as required for financial record-keeping under Indian law</LI>
-          <LI><strong className="text-foreground">Communication records:</strong> Up to 3 years from the date of last communication</LI>
-          <LI><strong className="text-foreground">Website analytics data:</strong> Typically retained in aggregated or anonymized form; individual session data for up to 14 months</LI>
+          <LI><strong className="text-navy">Enquiry and contact data:</strong> Up to 12 months after the enquiry, unless it converts to an engagement</LI>
+          <LI><strong className="text-navy">Client engagement data:</strong> 7 years from the end of the engagement, as required for financial record-keeping under Indian law</LI>
+          <LI><strong className="text-navy">Communication records:</strong> Up to 3 years from the date of last communication</LI>
+          <LI><strong className="text-navy">Website analytics data:</strong> Typically retained in aggregated or anonymized form; individual session data for up to 14 months</LI>
         </UL>
         <P>
           When data is no longer required, it is securely deleted or anonymized.
@@ -186,12 +168,12 @@ function Privacy() {
           Under applicable Indian data protection laws, and to the extent the Digital Personal Data Protection Act, 2023 applies, you have the following rights:
         </P>
         <UL>
-          <LI><strong className="text-foreground">Right to access:</strong> You may request a copy of the personal data we hold about you</LI>
-          <LI><strong className="text-foreground">Right to correction:</strong> You may request correction of inaccurate or incomplete personal data</LI>
-          <LI><strong className="text-foreground">"Right to erasure:</strong> You may request deletion of your personal data, subject to our legal retention obligations</LI>
-          <LI><strong className="text-foreground">Right to withdraw consent:</strong> Where processing is based on consent, you may withdraw it at any time without affecting the lawfulness of processing prior to withdrawal</LI>
-          <LI><strong className="text-foreground">Right to nominate:</strong> Under the DPDP Act, you may nominate another individual to exercise your rights in the event of incapacity or death</LI>
-          <LI><strong className="text-foreground">Right to grievance redressal:</strong> You may raise a complaint with us and, if unresolved, with the Data Protection Board of India once constituted</LI>
+          <LI><strong className="text-navy">Right to access:</strong> You may request a copy of the personal data we hold about you</LI>
+          <LI><strong className="text-navy">Right to correction:</strong> You may request correction of inaccurate or incomplete personal data</LI>
+          <LI><strong className="text-navy">"Right to erasure:</strong> You may request deletion of your personal data, subject to our legal retention obligations</LI>
+          <LI><strong className="text-navy">Right to withdraw consent:</strong> Where processing is based on consent, you may withdraw it at any time without affecting the lawfulness of processing prior to withdrawal</LI>
+          <LI><strong className="text-navy">Right to nominate:</strong> Under the DPDP Act, you may nominate another individual to exercise your rights in the event of incapacity or death</LI>
+          <LI><strong className="text-navy">Right to grievance redressal:</strong> You may raise a complaint with us and, if unresolved, with the Data Protection Board of India once constituted</LI>
         </UL>
         <P>
           To exercise any of these rights, please contact our Data Controller at <A href="mailto:info@bxim.in">info@bxim.in</A>. We will respond within 30 days of receiving a verifiable request.
@@ -223,9 +205,9 @@ function Privacy() {
 
         <H3>9.2 Cookies We Use</H3>
         <UL>
-          <LI><strong className="text-foreground">Strictly necessary cookies:</strong> Essential for the website to function and cannot be disabled. These include session and security cookies.</LI>
-          <LI><strong className="text-foreground">Analytics cookies:</strong> Help us understand how visitors interact with our website (e.g., pages visited, time on site). Data is aggregated and anonymized where possible.</LI>
-          <LI><strong className="text-foreground">Third-party cookies:</strong> Calendly and Google Maps embeds may set cookies when you interact with those features.</LI>
+          <LI><strong className="text-navy">Strictly necessary cookies:</strong> Essential for the website to function and cannot be disabled. These include session and security cookies.</LI>
+          <LI><strong className="text-navy">Analytics cookies:</strong> Help us understand how visitors interact with our website (e.g., pages visited, time on site). Data is aggregated and anonymized where possible.</LI>
+          <LI><strong className="text-navy">Third-party cookies:</strong> Calendly and Google Maps embeds may set cookies when you interact with those features.</LI>
         </UL>
 
         <H3>9.3 Managing Cookies</H3>
@@ -262,15 +244,15 @@ function Privacy() {
         <P>
           As required under the Information Technology (Intermediary Guidelines and Digital Media Ethics Code) Rules, 2021, we have designated a Grievance Officer to address any concerns regarding this Privacy Policy or the handling of your personal data:
         </P>
-        <div className="glass rounded-xl p-6 mt-4 space-y-2 text-sm">
-          <p><span className="text-muted-foreground">Name:</span> <strong className="text-foreground">Grievance Officer — BXIM Consultancy</strong></p>
-          <p><span className="text-muted-foreground">Organization:</span> <strong className="text-foreground">BXIM Consultancy Private Limited</strong></p>
-          <p><span className="text-muted-foreground">Address:</span> <span className="text-foreground">JP Gupta, 74, Krishna Nagar, Anarkali Colony South, New Delhi, East Delhi, Delhi – 110051</span></p>
+        <div className={`${legalBox} p-6 mt-4 space-y-2 text-sm`}>
+          <p><span className="text-muted-foreground">Name:</span> <strong className="text-navy">Grievance Officer — BXIM Consultancy</strong></p>
+          <p><span className="text-muted-foreground">Organization:</span> <strong className="text-navy">BXIM Consultancy Private Limited</strong></p>
+          <p><span className="text-muted-foreground">Address:</span> <span className="text-navy">JP Gupta, 74, Krishna Nagar, Anarkali Colony South, New Delhi, East Delhi, Delhi – 110051</span></p>
           <p><span className="text-muted-foreground">Email:</span> <A href="mailto:info@bxim.in">info@bxim.in</A></p>
           <p><span className="text-muted-foreground">Phone:</span> <A href="tel:+918588080901">+91 8588080901</A></p>
-          <p><span className="text-muted-foreground">Response time:</span> <span className="text-foreground">Within 30 days of receipt of complaint</span></p>
+          <p><span className="text-muted-foreground">Response time:</span> <span className="text-navy">Within 30 days of receipt of complaint</span></p>
         </div>
-      </section>
+      </LegalLayout>
     </PageShell>
   );
 }

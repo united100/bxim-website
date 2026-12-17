@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { PageShell, PageHero } from "@/components/PageShell";
+import { H2, H3, P, UL, LI, A, LegalLayout, legalBox } from "@/components/Legal";
 
 export const Route = createFileRoute("/terms")({
   head: () => ({
@@ -18,25 +19,6 @@ export const Route = createFileRoute("/terms")({
   component: Terms,
 });
 
-const H2 = ({ children }: { children: React.ReactNode }) => (
-  <h2 className="text-2xl font-display font-bold text-foreground mt-14 mb-4 pb-3 border-b border-border/40">
-    {children}
-  </h2>
-);
-const H3 = ({ children }: { children: React.ReactNode }) => (
-  <h3 className="text-lg font-display font-semibold text-foreground mt-7 mb-3">{children}</h3>
-);
-const P = ({ children }: { children: React.ReactNode }) => (
-  <p className="text-muted-foreground leading-relaxed mb-4">{children}</p>
-);
-const UL = ({ children }: { children: React.ReactNode }) => (
-  <ul className="list-disc list-outside ml-5 space-y-2 text-muted-foreground leading-relaxed mb-4">{children}</ul>
-);
-const LI = ({ children }: { children: React.ReactNode }) => <li>{children}</li>;
-const A  = ({ href, children }: { href: string; children: React.ReactNode }) => (
-  <a href={href} className="text-accent underline underline-offset-2 hover:opacity-80">{children}</a>
-);
-
 function Terms() {
   return (
     <PageShell>
@@ -46,27 +28,27 @@ function Terms() {
         subtitle="The terms and conditions governing your use of BXIM Consultancy's website and professional cybersecurity services."
       />
 
-      <section className="max-w-3xl mx-auto px-6 py-16">
+      <LegalLayout current="/terms">
         {/* Meta */}
-        <div className="glass rounded-xl px-6 py-4 mb-10 flex flex-wrap gap-6 text-sm">
+        <div className={`${legalBox} px-6 py-4 mb-10 flex flex-wrap gap-6 text-sm`}>
           <div>
             <span className="text-muted-foreground">Effective date:</span>{" "}
-            <span className="font-medium text-foreground">22 May 2025</span>
+            <span className="font-medium text-navy">22 May 2025</span>
           </div>
           <div>
             <span className="text-muted-foreground">Last updated:</span>{" "}
-            <span className="font-medium text-foreground">22 May 2025</span>
+            <span className="font-medium text-navy">22 May 2025</span>
           </div>
           <div>
             <span className="text-muted-foreground">Version:</span>{" "}
-            <span className="font-medium text-foreground">1.0</span>
+            <span className="font-medium text-navy">1.0</span>
           </div>
         </div>
 
         {/* 1 */}
         <H2>1. Parties and Acceptance</H2>
         <P>
-          These Terms and Conditions (<strong className="text-foreground">"Terms"</strong>) constitute a legally binding agreement between <strong className="text-foreground">BXIM Consultancy Private Limited</strong> (CIN: U72900DL2023PTC409614; GSTIN: 07AALCB3545M1ZB; registered at JP Gupta, 74, Krishna Nagar, Anarkali Colony South, New Delhi, East Delhi, Delhi – 110051, India) (<strong className="text-foreground">"BXIM"</strong>, <strong className="text-foreground">"we"</strong>, <strong className="text-foreground">"us"</strong>, or <strong className="text-foreground">"our"</strong>) and any individual or entity (<strong className="text-foreground">"you"</strong>, <strong className="text-foreground">"Client"</strong>, or <strong className="text-foreground">"User"</strong>) who accesses our website at <A href="https://bxim.in">bxim.in</A> or engages BXIM for professional cybersecurity consulting services.
+          These Terms and Conditions (<strong className="text-navy">"Terms"</strong>) constitute a legally binding agreement between <strong className="text-navy">BXIM Consultancy Private Limited</strong> (CIN: U72900DL2023PTC409614; GSTIN: 07AALCB3545M1ZB; registered at JP Gupta, 74, Krishna Nagar, Anarkali Colony South, New Delhi, East Delhi, Delhi – 110051, India) (<strong className="text-navy">"BXIM"</strong>, <strong className="text-navy">"we"</strong>, <strong className="text-navy">"us"</strong>, or <strong className="text-navy">"our"</strong>) and any individual or entity (<strong className="text-navy">"you"</strong>, <strong className="text-navy">"Client"</strong>, or <strong className="text-navy">"User"</strong>) who accesses our website at <A href="https://bxim.in">bxim.in</A> or engages BXIM for professional cybersecurity consulting services.
         </P>
         <P>
           By accessing our website, submitting a contact form, booking a consultation, or entering into a service agreement with BXIM, you confirm that you have read, understood, and agree to be bound by these Terms and our <A href="/privacy-policy">Privacy Policy</A>. If you do not agree, please do not use our website or engage our services.
@@ -98,7 +80,7 @@ function Terms() {
 
         <H3>3.1 Explicit Written Authorization Required</H3>
         <P>
-          <strong className="text-foreground">BXIM operates exclusively on an authorization-only basis.</strong> We will not perform any security assessment, penetration test, vulnerability scan, cloud configuration review, or any other active security testing or inspection of any system, network, application, cloud environment, or digital asset without prior explicit written authorization from a person with legal authority to grant such access.
+          <strong className="text-navy">BXIM operates exclusively on an authorization-only basis.</strong> We will not perform any security assessment, penetration test, vulnerability scan, cloud configuration review, or any other active security testing or inspection of any system, network, application, cloud environment, or digital asset without prior explicit written authorization from a person with legal authority to grant such access.
         </P>
         <P>
           All engagements involving access to client systems, data, or environments require a duly signed Engagement Agreement or Rules of Engagement document that clearly defines the authorized scope, systems in scope, testing methodologies permitted, and authorized time windows.
@@ -201,7 +183,7 @@ function Terms() {
 
         <H3>8.1 No Guarantee of Security</H3>
         <P>
-          BXIM provides advisory and assessment services based on professional expertise, industry-recognized methodologies, and information available at the time of the engagement. <strong className="text-foreground">BXIM does not guarantee or warrant that its services will identify all security vulnerabilities, risks, or threats, or that systems assessed will be free from security incidents or breaches following the engagement.</strong>
+          BXIM provides advisory and assessment services based on professional expertise, industry-recognized methodologies, and information available at the time of the engagement. <strong className="text-navy">BXIM does not guarantee or warrant that its services will identify all security vulnerabilities, risks, or threats, or that systems assessed will be free from security incidents or breaches following the engagement.</strong>
         </P>
         <P>
           Cybersecurity is a dynamic field. New threats, vulnerabilities, and attack techniques emerge continuously. BXIM's findings reflect the security posture at the time of assessment only.
@@ -280,12 +262,12 @@ function Terms() {
 
         <H3>13.2 Arbitration</H3>
         <P>
-          If the dispute is not resolved within 30 days of the initial notice, either party may refer it to binding arbitration in accordance with the <strong className="text-foreground">Arbitration and Conciliation Act, 1996</strong> (as amended). The arbitration shall be:
+          If the dispute is not resolved within 30 days of the initial notice, either party may refer it to binding arbitration in accordance with the <strong className="text-navy">Arbitration and Conciliation Act, 1996</strong> (as amended). The arbitration shall be:
         </P>
         <UL>
           <LI>Conducted by a sole arbitrator mutually agreed upon by both parties, or appointed by a court of competent jurisdiction if the parties cannot agree</LI>
-          <LI>Held in <strong className="text-foreground">New Delhi, India</strong></LI>
-          <LI>Conducted in the <strong className="text-foreground">English language</strong></LI>
+          <LI>Held in <strong className="text-navy">New Delhi, India</strong></LI>
+          <LI>Conducted in the <strong className="text-navy">English language</strong></LI>
           <LI>Subject to Indian procedural law</LI>
         </UL>
         <P>
@@ -300,10 +282,10 @@ function Terms() {
         {/* 14 */}
         <H2>14. Governing Law and Jurisdiction</H2>
         <P>
-          These Terms and any disputes arising out of or in connection with them are governed by and construed in accordance with the laws of <strong className="text-foreground">India</strong>, without regard to conflict of law principles.
+          These Terms and any disputes arising out of or in connection with them are governed by and construed in accordance with the laws of <strong className="text-navy">India</strong>, without regard to conflict of law principles.
         </P>
         <P>
-          Subject to the arbitration clause in Section 13, any legal proceedings relating to these Terms shall be subject to the exclusive jurisdiction of the courts of <strong className="text-foreground">New Delhi, India</strong>.
+          Subject to the arbitration clause in Section 13, any legal proceedings relating to these Terms shall be subject to the exclusive jurisdiction of the courts of <strong className="text-navy">New Delhi, India</strong>.
         </P>
 
         {/* 15 */}
@@ -342,14 +324,14 @@ function Terms() {
         {/* 20 */}
         <H2>20. Contact</H2>
         <P>For questions about these Terms, or to report a concern, please contact:</P>
-        <div className="glass rounded-xl p-6 mt-4 space-y-2 text-sm">
-          <p><span className="text-muted-foreground">Company:</span> <strong className="text-foreground">BXIM Consultancy Private Limited</strong></p>
-          <p><span className="text-muted-foreground">CIN:</span> <span className="text-foreground">U72900DL2023PTC409614</span></p>
+        <div className={`${legalBox} p-6 mt-4 space-y-2 text-sm`}>
+          <p><span className="text-muted-foreground">Company:</span> <strong className="text-navy">BXIM Consultancy Private Limited</strong></p>
+          <p><span className="text-muted-foreground">CIN:</span> <span className="text-navy">U72900DL2023PTC409614</span></p>
           <p><span className="text-muted-foreground">Email:</span> <A href="mailto:info@bxim.in">info@bxim.in</A></p>
           <p><span className="text-muted-foreground">Phone:</span> <A href="tel:+918588080901">+91 8588080901</A></p>
-          <p><span className="text-muted-foreground">Address:</span> <span className="text-foreground">JP Gupta, 74, Krishna Nagar, Anarkali Colony South, New Delhi, East Delhi, Delhi – 110051, India</span></p>
+          <p><span className="text-muted-foreground">Address:</span> <span className="text-navy">JP Gupta, 74, Krishna Nagar, Anarkali Colony South, New Delhi, East Delhi, Delhi – 110051, India</span></p>
         </div>
-      </section>
+      </LegalLayout>
     </PageShell>
   );
 }

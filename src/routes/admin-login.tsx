@@ -28,9 +28,16 @@ function AdminLogin() {
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    supabase.auth.getUser().then(({ data }) => {
-      if (data.user) navigate({ to: "/admin/posts" });
-    });
+    try {
+      supabase.auth
+        .getUser()
+        .then(({ data }) => {
+          if (data.user) navigate({ to: "/admin/posts" });
+        })
+        .catch(() => {});
+    } catch {
+      setError("Admin sign-in isn't configured on this server yet.");
+    }
   }, [navigate]);
 
   async function handleSubmit(e: React.FormEvent) {
@@ -63,9 +70,8 @@ function AdminLogin() {
   }
 
   return (
-    <div className="min-h-screen bg-background flex items-center justify-center px-4">
-      <div className="absolute inset-0 grid-bg opacity-20" />
-      <div className="absolute inset-0 bg-gradient-hero" />
+    <div className="relative flex min-h-screen items-center justify-center bg-gradient-hero px-4">
+      <div aria-hidden className="absolute inset-0 grid-bg opacity-50" />
 
       <div className="relative w-full max-w-md">
         <Button asChild variant="ghost" className="mb-5 -ml-3 text-muted-foreground">
@@ -75,13 +81,13 @@ function AdminLogin() {
           <BximWordmark height={84} className="w-[150px]" />
         </div>
 
-        <div className="glass rounded-xl p-8 border border-border">
+        <div className="rounded-xl border border-border bg-white p-8 shadow-card">
           <div className="flex items-center gap-3 mb-6">
-            <div className="w-9 h-9 rounded-lg bg-accent/10 border border-accent/20 flex items-center justify-center">
-              <Shield className="w-4 h-4 text-accent" />
+            <div className="w-9 h-9 rounded-lg bg-brand/10 flex items-center justify-center">
+              <Shield className="w-4 h-4 text-brand-deep" />
             </div>
             <div>
-              <h1 className="text-xl font-display font-semibold text-foreground">
+              <h1 className="text-xl font-bold text-navy">
                 Sign in
               </h1>
               <p className="text-xs text-muted-foreground">
@@ -102,7 +108,7 @@ function AdminLogin() {
                 onChange={(e) => setEmail(e.target.value)}
                 required
                 autoComplete="email"
-                className="w-full px-3 py-2.5 bg-secondary/40 border border-border/60 rounded-lg text-sm text-foreground placeholder:text-muted-foreground/50 focus:outline-none focus:border-accent/50 focus:ring-1 focus:ring-accent/20 transition-colors"
+                className="w-full px-3 py-2.5 bg-white border border-border rounded-md text-sm text-navy placeholder:text-muted-foreground/60 focus:outline-none focus:border-brand focus:ring-2 focus:ring-brand/20 transition-colors"
                 placeholder="admin@bxim.in"
               />
             </div>
@@ -119,7 +125,7 @@ function AdminLogin() {
                   onChange={(e) => setPassword(e.target.value)}
                   required
                   autoComplete="current-password"
-                  className="w-full px-3 py-2.5 pr-10 bg-secondary/40 border border-border/60 rounded-lg text-sm text-foreground placeholder:text-muted-foreground/50 focus:outline-none focus:border-accent/50 focus:ring-1 focus:ring-accent/20 transition-colors"
+                  className="w-full px-3 py-2.5 pr-10 bg-white border border-border rounded-md text-sm text-navy placeholder:text-muted-foreground/60 focus:outline-none focus:border-brand focus:ring-2 focus:ring-brand/20 transition-colors"
                   placeholder="••••••••"
                 />
                 <Button
@@ -148,7 +154,7 @@ function AdminLogin() {
             <Button
               type="submit"
               disabled={loading}
-              className="w-full h-11"
+              className="h-11 w-full bg-brand-deep text-white hover:bg-navy"
             >
               {loading ? (
                 <>
