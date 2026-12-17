@@ -106,7 +106,7 @@ function CloudSecurity() {
       </section>
 
       <section className="container-site py-20">
-        <Reveal className="rounded-xl bg-navy p-10 text-center md:p-14">
+        <Reveal className="theme-dark glow-panel rounded-2xl p-10 text-center md:p-14">
           <h2 className="text-3xl font-bold md:text-4xl" style={{ color: "#fff" }}>How exposed is your AWS account?</h2>
           <p className="mx-auto mt-4 max-w-xl text-lg text-slate-300">Book a free 30-minute call to scope a review around your accounts and deadlines.</p>
           <Link to="/book-consultation" className="btn-action mt-8 text-base">Book a cloud review call <ArrowRight className="h-4 w-4" /></Link>

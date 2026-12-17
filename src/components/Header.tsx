@@ -24,13 +24,13 @@ export function Header() {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 border-b bg-white/95 backdrop-blur transition-shadow duration-300 ${
-        scrolled ? "border-border shadow-card" : "border-transparent"
+      className={`fixed inset-x-0 top-0 z-50 border-b backdrop-blur-xl transition-all duration-300 ${
+        scrolled ? "border-white/10 bg-[#0A1322]/85 shadow-[0_10px_40px_-20px_rgba(0,0,0,0.6)]" : "border-white/5 bg-[#0A1322]/95"
       }`}
     >
       <div className="container-site flex h-[72px] items-center justify-between gap-6">
         <Link to="/" aria-label="BXIM Consultancy — Home" className="shrink-0">
-          <BximWordmark height={46} />
+          <BximWordmark height={46} tone="light" />
         </Link>
 
         <nav className="hidden items-center gap-1 lg:flex" aria-label="Main">
@@ -38,8 +38,8 @@ export function Header() {
             <Link
               key={n.to}
               to={n.to}
-              className="rounded-md px-3 py-2 text-[15px] font-medium text-slate-600 transition-colors hover:text-brand-deep"
-              activeProps={{ className: "rounded-md px-3 py-2 text-[15px] font-semibold text-brand-deep" }}
+              className="rounded-md px-3 py-2 text-[15px] font-medium text-slate-300 transition-colors hover:text-white"
+              activeProps={{ className: "rounded-md px-3 py-2 text-[15px] font-semibold !text-white" }}
             >
               {n.label}
             </Link>
@@ -51,7 +51,7 @@ export function Header() {
 
         <button
           onClick={() => setOpen(!open)}
-          className="rounded-md p-2 text-navy lg:hidden"
+          className="rounded-md p-2 text-white lg:hidden"
           aria-label={open ? "Close menu" : "Open menu"}
           aria-expanded={open}
         >
@@ -60,7 +60,7 @@ export function Header() {
       </div>
 
       {open && (
-        <div className="border-t border-border bg-white lg:hidden">
+        <div className="theme-dark border-t border-white/10 lg:hidden">
           <nav className="container-site flex flex-col py-3" aria-label="Mobile">
             {nav.map((n) => (
               <Link

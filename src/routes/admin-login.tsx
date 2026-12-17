@@ -81,7 +81,7 @@ function AdminLogin() {
           <BximWordmark height={84} className="w-[150px]" />
         </div>
 
-        <div className="rounded-xl border border-border bg-white p-8 shadow-card">
+        <div className="theme-light rounded-xl border border-border bg-white p-8 shadow-card">
           <div className="flex items-center gap-3 mb-6">
             <div className="w-9 h-9 rounded-lg bg-brand/10 flex items-center justify-center">
               <Shield className="w-4 h-4 text-brand-deep" />
@@ -154,7 +154,7 @@ function AdminLogin() {
             <Button
               type="submit"
               disabled={loading}
-              className="h-11 w-full bg-brand-deep text-white hover:bg-navy"
+              className="h-11 w-full bg-[#2F7FC1] text-white hover:bg-[#276CA6]"
             >
               {loading ? (
                 <>

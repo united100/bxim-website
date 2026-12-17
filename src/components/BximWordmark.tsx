@@ -5,7 +5,7 @@ interface Props {
   className?: string;
   height?: number;
   /** "card" places the logo on a white card, for dark backgrounds. */
-  tone?: "default" | "card";
+  tone?: "default" | "card" | "light";
 }
 
 /** Official BXIM Consultancy logo (exported from the Canva master design). */
@@ -13,11 +13,11 @@ export function BximWordmark({ className, height = 44, tone = "default" }: Props
   const width = Math.round(height * (535 / 309));
   const img = (
     <img
-      src={logoUrl}
+      src={tone === "light" ? "/brand/bxim-logo-light.png" : logoUrl}
       alt="BXIM Consultancy"
       width={width}
       height={height}
-      className={cn("block select-none", tone === "default" && className)}
+      className={cn("block select-none", tone !== "card" && className)}
       style={{ height, width }}
     />
   );

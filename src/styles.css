@@ -51,7 +51,8 @@
 
 /* BXIM brand palette — taken from the logo (see website redesign plan). */
 :root {
-  --radius: 0.5rem;
+  --radius: 0.75rem;
+  --ink: #0A1322;           /* dark surface for heroes and bands */
   --brand: #4A9BDB;        /* logo "bxim" blue */
   --brand-deep: #2F7FC1;   /* buttons / links on white (WCAG AA) */
   --navy: #1F2A37;
@@ -110,7 +111,7 @@
   h1, h2, h3, h4 {
     font-family: var(--font-display);
     color: var(--navy);
-    letter-spacing: -0.01em;
+    letter-spacing: -0.02em;
     text-wrap: balance;
   }
   p { text-wrap: pretty; }
@@ -145,14 +146,14 @@
   /* Buttons */
   .btn-action {
     display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
-    background: var(--action); color: var(--navy); font-weight: 600;
+    background: var(--action); color: #1F2A37; font-weight: 600;
     padding: .75rem 1.25rem; border-radius: var(--radius);
     transition: background-color .2s, transform .2s, box-shadow .2s;
   }
-  .btn-action:hover { background: var(--action-hover); transform: translateY(-1px); box-shadow: var(--shadow-glow); }
+  .btn-action:hover { background: var(--action-hover); transform: translateY(-1px); box-shadow: 0 10px 30px -8px rgba(242,163,58,.55); }
   .btn-primary {
     display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
-    background: var(--brand-deep); color: #fff; font-weight: 600;
+    background: #2F7FC1; color: #fff; font-weight: 600;
     padding: .75rem 1.25rem; border-radius: var(--radius);
     transition: background-color .2s, transform .2s, box-shadow .2s;
   }
@@ -167,7 +168,7 @@
   .eyebrow { font-size: .75rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--brand-deep); }
   .container-site { max-width: 1200px; margin-inline: auto; padding-inline: 1.5rem; }
   .lift { transition: transform .25s, box-shadow .25s, border-color .25s; }
-  .lift:hover { transform: translateY(-2px); box-shadow: var(--shadow-glow-lg); border-color: rgba(74, 155, 219, .45); }
+  .lift:hover { transform: translateY(-4px); box-shadow: 0 24px 50px -24px rgba(47,127,193,.45); border-color: rgba(74, 155, 219, .55); }
 }
 
 /* Custom keyframe animations */
@@ -251,4 +252,108 @@
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
+
+
+/* ═══ Dark premium surfaces ═══════════════════════════════
+   Every page hero (.bg-gradient-hero) and any .theme-dark block
+   becomes a deep-navy surface with blue glow, faint grid and glass cards.
+   Unlayered on purpose so it wins over utility classes inside it. */
+.bg-gradient-hero, .theme-dark {
+  --muted-foreground: #9FB0C3;
+  --brand-deep: #8CC4F0;
+  --border: rgba(255, 255, 255, 0.10);
+  --line: rgba(255, 255, 255, 0.12);
+  --mist: rgba(255, 255, 255, 0.04);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  color: #C5D0DD;
+  background-color: var(--ink);
+  background-image:
+    radial-gradient(55% 60% at 85% 0%, rgba(74, 155, 219, 0.30), transparent 70%),
+    radial-gradient(45% 50% at 0% 100%, rgba(47, 127, 193, 0.20), transparent 70%),
+    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: auto, auto, 56px 56px, 56px 56px;
+}
+.bg-gradient-hero::before, .theme-dark.glow-panel::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 640px; height: 640px;
+  left: 50%; top: -320px;
+  border-radius: 9999px;
+  background: radial-gradient(closest-side, rgba(74, 155, 219, 0.35), transparent);
+  filter: blur(20px);
+  pointer-events: none;
+  animation: aurora 16s ease-in-out infinite alternate;
+}
+@keyframes aurora {
+  0%   { transform: translate(-80%, 0) scale(1); }
+  50%  { transform: translate(-30%, 80px) scale(1.15); }
+  100% { transform: translate(10%, 20px) scale(0.95); }
+}
+:is(.bg-gradient-hero, .theme-dark) :is(h1, h2, h3, h4),
+:is(.bg-gradient-hero, .theme-dark) :is(.text-navy, .text-foreground) { color: #F4F8FC; }
+:is(.bg-gradient-hero, .theme-dark) :is(.text-slate-600, .text-slate-700, .text-slate) { color: #C5D0DD; }
+:is(.bg-gradient-hero, .theme-dark) [class*="bg-white"] {
+  background-color: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.12);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+:is(.bg-gradient-hero, .theme-dark) .btn-outline {
+  background: rgba(255, 255, 255, 0.04);
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.22);
+}
+:is(.bg-gradient-hero, .theme-dark) .btn-outline:hover { border-color: var(--brand); color: #fff; background: rgba(74, 155, 219, 0.12); }
+:is(.bg-gradient-hero, .theme-dark) .lift:hover { border-color: rgba(140, 196, 240, 0.55); box-shadow: 0 24px 60px -24px rgba(74, 155, 219, 0.55); }
+:is(.bg-gradient-hero, .theme-dark) .eyebrow {
+  display: inline-flex; align-items: center; gap: .5rem;
+  padding: .35rem .75rem; border-radius: 9999px;
+  border: 1px solid rgba(140, 196, 240, 0.30);
+  background: rgba(74, 155, 219, 0.10);
+}
+:is(.bg-gradient-hero, .theme-dark) .eyebrow::before {
+  content: ""; width: 6px; height: 6px; border-radius: 9999px; background: var(--brand);
+  box-shadow: 0 0 0 4px rgba(74, 155, 219, 0.25);
+}
+:is(.bg-gradient-hero, .theme-dark) figure img { border-color: rgba(255, 255, 255, 0.12); box-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255,255,255,.06); }
+:is(.bg-gradient-hero, .theme-dark) figure > div[aria-hidden] { background: radial-gradient(closest-side, rgba(74, 155, 219, 0.35), transparent); filter: blur(30px); inset: -2rem; }
+
+/* A light island inside a dark surface (e.g. the pilot form). */
+:is(.bg-gradient-hero, .theme-dark) .theme-light {
+  --muted-foreground: #5B6776; --brand-deep: #2F7FC1; --border: var(--line-light); --line: var(--line-light); --mist: #F3F5F7;
+  color: #3E4A59;
+  background-color: #fff;
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+}
+:root { --line-light: #E1E5EA; }
+:is(.bg-gradient-hero, .theme-dark) .theme-light :is(h1, h2, h3, h4, .text-navy, .text-foreground) { color: #1F2A37; }
+:is(.bg-gradient-hero, .theme-dark) .theme-light [class*="bg-white"] { background-color: #fff; border-color: #E1E5EA; backdrop-filter: none; }
+
+/* Gradient headline accent */
+.text-gradient {
+  background: linear-gradient(100deg, #8CC4F0 0%, #4A9BDB 40%, #F2A33A 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  animation: shimmer 8s linear infinite;
+}
+
+/* Infinite credential marquee */
+.marquee { display: flex; width: max-content; animation: marquee 32s linear infinite; }
+.marquee:hover { animation-play-state: paused; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .bg-gradient-hero::before, .theme-dark.glow-panel::before, .text-gradient, .marquee { animation: none; }
+}
+
+/* Stat cards floating over photos: solid dark glass so text stays readable. */
+:is(.bg-gradient-hero, .theme-dark) figure [class*="bg-white"] {
+  background-color: rgba(10, 19, 34, 0.88);
+  border-color: rgba(140, 196, 240, 0.25);
+  box-shadow: 0 20px 40px -16px rgba(0, 0, 0, 0.6);
 }

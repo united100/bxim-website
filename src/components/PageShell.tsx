@@ -26,7 +26,7 @@ export function PageShell({ children }: { children: React.ReactNode }) {
       </a>
 
       {/* Sticky pilot call-to-action on mobile */}
-      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-white/95 p-3 backdrop-blur md:hidden">
+      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-white/10 bg-[#0A1322]/90 p-3 backdrop-blur-xl md:hidden">
         <Link to="/pilot" className="btn-action w-full">Start free 14-day pilot</Link>
       </div>
       <div className="h-16 md:hidden" aria-hidden />

@@ -8,6 +8,7 @@ import {
 import { PageShell } from "@/components/PageShell";
 import { Reveal, SectionHeader } from "@/components/Reveal";
 import { MediaFrame, FloatingStat } from "@/components/MediaFrame";
+import { CountUp } from "@/components/CountUp";
 import { getPublishedPosts } from "@/lib/posts";
 import { COMPANY, pageHead, SUPPORT } from "@/lib/site";
 import { format } from "date-fns";
@@ -59,7 +60,7 @@ function Hero() {
           <Reveal>
             <p className="eyebrow mb-4">Customer support · Cybersecurity · Compliance</p>
             <h1 className="text-4xl font-bold leading-[1.06] md:text-[3.5rem]">
-              Secure customer support and cybersecurity for growing brands.
+              Secure customer support and <span className="text-gradient">cybersecurity</span> for growing brands.
             </h1>
             <motion.span
               aria-hidden
@@ -76,6 +77,18 @@ function Hero() {
               <Link to="/pilot" className="btn-action text-base">Start free 14-day pilot <ArrowRight className="h-4 w-4" /></Link>
               <Link to="/book-consultation" className="btn-outline text-base">Book a security consultation</Link>
             </div>
+            <dl className="mt-10 grid max-w-xl grid-cols-3 gap-6 border-t border-white/10 pt-6">
+              {[
+                { v: <>24/7</>, l: "Support coverage" },
+                { v: <CountUp to={10} suffix=" days" />, l: "To go live" },
+                { v: <CountUp to={500} suffix="%" />, l: "Peak scaling" },
+              ].map((x) => (
+                <div key={x.l}>
+                  <dt className="text-2xl font-bold text-white md:text-3xl" style={{ fontFamily: "var(--font-display)" }}>{x.v}</dt>
+                  <dd className="mt-1 text-xs uppercase tracking-wider text-muted-foreground">{x.l}</dd>
+                </div>
+              ))}
+            </dl>
           </Reveal>
         </div>
         <div className="lg:col-span-5">
@@ -138,13 +151,20 @@ function CredentialBand() {
     { icon: Building2, t: "DPIIT Recognised · MSME" },
     { icon: Globe, t: "Offices in India and the US" },
   ];
+  const row = (hidden: boolean) => (
+    <ul className="flex shrink-0 items-center gap-12 pr-12" aria-hidden={hidden || undefined}>
+      {items.map((x) => (
+        <li key={x.t} className="flex items-center gap-2.5 whitespace-nowrap text-sm font-medium text-slate-200">
+          <x.icon className="h-4 w-4 shrink-0 text-brand" /> {x.t}
+        </li>
+      ))}
+    </ul>
+  );
   return (
-    <section className="border-y border-border bg-white" aria-label="Credentials">
-      <ul className="container-site grid grid-cols-2 gap-x-6 gap-y-4 py-6 text-sm font-medium text-navy md:grid-cols-3 lg:grid-cols-6">
-        {items.map((x) => (
-          <li key={x.t} className="flex items-center gap-2"><x.icon className="h-4 w-4 shrink-0 text-brand-deep" /> {x.t}</li>
-        ))}
-      </ul>
+    <section className="theme-dark border-y border-white/10 py-5" aria-label="Credentials">
+      <div className="[mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]">
+        <div className="marquee">{row(false)}{row(true)}</div>
+      </div>
     </section>
   );
 }
@@ -312,7 +332,7 @@ function Insights({ posts }: { posts: PostLite[] }) {
 function Closing() {
   return (
     <section className="container-site pb-20">
-      <Reveal className="grid gap-6 rounded-xl bg-navy p-8 md:grid-cols-2 md:p-12">
+      <Reveal className="grid gap-6 theme-dark glow-panel rounded-2xl p-8 md:grid-cols-2 md:p-12">
         <div>
           <h2 className="text-2xl font-bold md:text-3xl" style={{ color: "#fff" }}>Need round-the-clock support?</h2>
           <p className="mt-3 text-slate-300">Try a dedicated team on your own help desk, free for 14 days.</p>

@@ -26,10 +26,10 @@ const companyLinks = [
 
 export function Footer() {
   return (
-    <footer className="bg-navy text-slate-300">
+    <footer className="border-t border-white/10 bg-[#070E1A] text-slate-300">
       <div className="container-site grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-12">
         <div className="lg:col-span-4">
-          <BximWordmark tone="card" height={56} />
+          <BximWordmark tone="light" height={56} />
           <p className="mt-5 max-w-sm text-sm leading-relaxed text-slate-400">
             Secure customer support and cybersecurity for growing brands. Customer data handled by an
             ISO/IEC 27001 certified, DPDP compliant team.

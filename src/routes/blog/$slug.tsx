@@ -71,19 +71,17 @@ function BlogPost() {
   return (
     <PageShell>
       {/* Hero */}
-      <section className="relative overflow-hidden border-b border-border/40">
-        <div className="absolute inset-0 grid-bg opacity-20" />
-        <div className="absolute inset-0 bg-gradient-hero" />
+      <section className="bg-gradient-hero">
         <div className="relative max-w-4xl mx-auto px-6 py-20 md:py-28">
           <Link
             to="/blog"
-            className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-accent transition-colors mb-8"
+            className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-white transition-colors mb-8"
           >
             <ArrowLeft className="w-4 h-4" /> Back to Blog
           </Link>
 
           <div className="flex flex-wrap items-center gap-4 text-sm text-muted-foreground mb-6">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-accent/10 border border-accent/20 text-accent text-xs font-medium">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand/15 border border-brand/30 text-brand-deep text-xs font-medium">
               <Tag className="w-3 h-3" />
               {post.category}
             </span>
@@ -99,7 +97,7 @@ function BlogPost() {
             </span>
           </div>
 
-          <h1 className="text-3xl md:text-5xl font-display font-bold text-silver-gradient leading-[1.1] max-w-3xl">
+          <h1 className="text-3xl md:text-5xl font-display font-bold leading-[1.1] max-w-3xl">
             {post.title}
           </h1>
           <p className="mt-5 text-lg text-muted-foreground max-w-2xl leading-relaxed">

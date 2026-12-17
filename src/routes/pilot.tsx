@@ -98,7 +98,7 @@ function Pilot() {
 
           <Reveal delay={0.08} className="lg:col-span-3">
             {status === "success" ? (
-              <div className="rounded-lg border border-border bg-white p-8 shadow-card">
+              <div className="theme-light rounded-xl border border-border bg-white p-8 shadow-card">
                 <FormAlert kind="success">
                   <strong className="block text-base">Pilot request received.</strong>
                   We'll email you within one business day to book a 20-minute setup call.
@@ -110,7 +110,7 @@ function Pilot() {
                 <Link to="/customer-support" className="btn-outline mt-6">Back to Customer Support</Link>
               </div>
             ) : (
-              <form onSubmit={submit} className="relative space-y-5 rounded-lg border border-border bg-white p-6 shadow-card md:p-8">
+              <form onSubmit={submit} className="theme-light relative space-y-5 rounded-xl border border-border bg-white p-6 shadow-card md:p-8">
                 <h2 className="text-xl font-bold">Request your pilot</h2>
                 {status === "error" && (
                   <FormAlert kind="error">

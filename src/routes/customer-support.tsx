@@ -194,7 +194,7 @@ function CustomerSupport() {
       </section>
 
       {/* Data security */}
-      <section className="bg-navy py-20 text-slate-300">
+      <section className="theme-dark py-20">
         <div className="container-site grid items-center gap-12 lg:grid-cols-2">
           <Reveal>
             <p className="eyebrow mb-3" style={{ color: "#7DB9E8" }}>Data security</p>
@@ -263,7 +263,7 @@ function CustomerSupport() {
 
       {/* Closing CTA */}
       <section className="container-site py-20">
-        <Reveal className="rounded-xl bg-navy p-10 text-center md:p-14">
+        <Reveal className="theme-dark glow-panel rounded-2xl p-10 text-center md:p-14">
           <h2 className="text-3xl font-bold md:text-4xl" style={{ color: "#fff" }}>See it working on your own queue.</h2>
           <p className="mx-auto mt-4 max-w-xl text-lg text-slate-300">Fourteen days on your own help desk, with your customers and your macros. No cost and no commitment.</p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">

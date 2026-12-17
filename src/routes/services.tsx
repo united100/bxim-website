@@ -110,7 +110,7 @@ function Services() {
       </section>
 
       <section className="container-site py-20">
-        <Reveal className="rounded-xl bg-navy p-10 text-center md:p-14">
+        <Reveal className="theme-dark glow-panel rounded-2xl p-10 text-center md:p-14">
           <h2 className="text-3xl font-bold md:text-4xl" style={{ color: "#fff" }}>Not sure where to start?</h2>
           <p className="mx-auto mt-4 max-w-xl text-lg text-slate-300">A free 30-minute call with our security lead to map your risks and the right first engagement.</p>
           <Link to="/book-consultation" className="btn-action mt-8 text-base">Book a consultation <ArrowRight className="h-4 w-4" /></Link>
