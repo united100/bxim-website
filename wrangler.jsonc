@@ -1,0 +1,17 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "tanstack-start-app",
+  "compatibility_date": "2025-09-24",
+  "compatibility_flags": ["nodejs_compat"],
+  "main": "src/server.ts",
+  // Public VITE_ vars (safe to expose — used by the browser)
+  "vars": {
+    "VITE_AWS_REGION": "us-east-1",
+    "VITE_AWS_COGNITO_CLIENT_ID": "11kjdvg5j8js9hf5c6vqtckboe"
+  }
+  // Server-side secrets — set via:
+  //   npx wrangler secret put AWS_REGION
+  //   npx wrangler secret put AWS_ACCESS_KEY_ID
+  //   npx wrangler secret put AWS_SECRET_ACCESS_KEY
+  //   npx wrangler secret put DYNAMODB_TABLE
+}

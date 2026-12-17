@@ -1,0 +1,125 @@
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# Required for GitHub OIDC token — no AWS keys stored anywhere
+permissions:
+  id-token: write
+  contents: read
+
+env:
+  AWS_REGION:       us-east-1
+  LAMBDA_FUNCTION:  bxim-website-ssr
+  DEPLOY_BUCKET:    bxim-website-deploy-571937
+  STATIC_BUCKET:    bxim-website-static-571937
+  CF_DIST_ID:       E1CUY5BY8AQUOU
+
+jobs:
+  deploy:
+    name: Build & Deploy
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+
+      - name: Configure AWS credentials (OIDC — no stored keys)
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ secrets.AWS_DEPLOY_ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build
+        run: npm run build
+        env:
+          VITE_AWS_REGION:            ${{ env.AWS_REGION }}
+          VITE_AWS_COGNITO_CLIENT_ID: ${{ secrets.VITE_AWS_COGNITO_CLIENT_ID }}
+
+      # ── Lambda package ────────────────────────────────────────────────────────
+      - name: Install production node_modules
+        run: |
+          mkdir -p lambda-build
+          cp package.json package-lock.json lambda-build/
+          npm ci --omit=dev --prefix lambda-build
+
+      - name: Assemble Lambda package
+        run: |
+          mkdir -p lambda-pkg
+
+          # Server build
+          cp -r dist/server/. lambda-pkg/
+
+          # Handler and ESM marker
+          cp lambda.mjs lambda-pkg/
+          printf '{"type":"module","name":"bxim-lambda"}' > lambda-pkg/package.json
+
+          # Production node_modules
+          cp -r lambda-build/node_modules lambda-pkg/node_modules
+
+          # Strip build tools + type defs to stay under Lambda's 262 MB unzipped limit
+          for pkg in @cloudflare wrangler miniflare workerd typescript vite "@vitejs" \
+                     prettier rollup esbuild "@esbuild" "@babel"; do
+            rm -rf "lambda-pkg/node_modules/$pkg"
+          done
+          find lambda-pkg/node_modules \
+            \( -name "*.d.ts" -o -name "*.d.ts.map" -o -name "*.js.map" \) -delete
+
+          # Zip
+          cd lambda-pkg && zip -qr ../lambda-package.zip .
+          cd ..
+          echo "Lambda package: $(du -sh lambda-package.zip | cut -f1) compressed"
+
+      # ── Deploy Lambda ─────────────────────────────────────────────────────────
+      - name: Upload Lambda zip to S3
+        run: aws s3 cp lambda-package.zip s3://${{ env.DEPLOY_BUCKET }}/lambda.zip
+
+      - name: Update Lambda function code
+        run: |
+          aws lambda update-function-code \
+            --function-name ${{ env.LAMBDA_FUNCTION }} \
+            --s3-bucket     ${{ env.DEPLOY_BUCKET }} \
+            --s3-key        lambda.zip \
+            --no-cli-pager
+          aws lambda wait function-updated-v2 \
+            --function-name ${{ env.LAMBDA_FUNCTION }}
+
+      - name: Update Lambda environment variables
+        run: |
+          aws lambda update-function-configuration \
+            --function-name ${{ env.LAMBDA_FUNCTION }} \
+            --environment "Variables={DYNAMODB_TABLE=blog_posts,CONTACTS_TABLE=contact_submissions,VITE_AWS_REGION=${{ env.AWS_REGION }},VITE_AWS_COGNITO_CLIENT_ID=${{ secrets.VITE_AWS_COGNITO_CLIENT_ID }},NODE_ENV=production}" \
+            --no-cli-pager
+
+      # ── Static assets ─────────────────────────────────────────────────────────
+      - name: Sync static assets to S3
+        run: |
+          # Hashed filenames (assets/) — immutable, 1-year cache
+          aws s3 sync dist/client/assets/ s3://${{ env.STATIC_BUCKET }}/assets/ \
+            --cache-control "max-age=31536000,immutable" \
+            --delete
+
+          # Other files — short cache so updates are visible quickly
+          aws s3 sync dist/client/ s3://${{ env.STATIC_BUCKET }}/ \
+            --exclude "assets/*" \
+            --cache-control "max-age=60,must-revalidate" \
+            --delete
+
+      # ── CloudFront ────────────────────────────────────────────────────────────
+      - name: Invalidate CloudFront cache
+        run: |
+          aws cloudfront create-invalidation \
+            --distribution-id ${{ env.CF_DIST_ID }} \
+            --paths "/*" \
+            --no-cli-pager
