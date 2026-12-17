@@ -7,6 +7,7 @@ import {
 } from "lucide-react";
 import { PageShell } from "@/components/PageShell";
 import { Reveal, SectionHeader } from "@/components/Reveal";
+import { MediaFrame, FloatingStat } from "@/components/MediaFrame";
 import { getPublishedPosts } from "@/lib/posts";
 import { COMPANY, pageHead, SUPPORT } from "@/lib/site";
 import { format } from "date-fns";
@@ -77,7 +78,15 @@ function Hero() {
             </div>
           </Reveal>
         </div>
-        <div className="grid gap-4 lg:col-span-5">
+        <div className="lg:col-span-5">
+          <Reveal delay={0.12}>
+            <MediaFrame src="/images/home-team.jpg" alt="BXIM team reviewing a client's support and security dashboard" priority ratio="4 / 3">
+              <FloatingStat className="-left-4 bottom-6 md:-left-8" icon={<Headphones className="h-5 w-5 text-brand-deep" />} title="24/7/365" text="Email, chat and tickets" />
+              <FloatingStat className="-right-3 top-6 md:-right-6" icon={<ShieldCheck className="h-5 w-5 text-success" />} title="ISO/IEC 27001" text="Certified operations" />
+            </MediaFrame>
+          </Reveal>
+        </div>
+        <div className="grid gap-4 md:grid-cols-2 lg:col-span-12">
           <ServiceTile
             from={-24}
             icon={Headphones}

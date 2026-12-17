@@ -1,190 +1,120 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { motion } from "framer-motion";
 import {
-  FileCheck, Shield, Code2, Server, Cloud, Eye, Wrench,
-  FileText, AlertTriangle, ArrowRight, CheckCircle2
+  FileCheck, Cloud, Code2, Server, Scale, Eye, FileText, AlertTriangle, Shield, ArrowRight, Check, Award, Lock,
 } from "lucide-react";
-import { PageShell, PageHero } from "@/components/PageShell";
+import { PageShell } from "@/components/PageShell";
+import { Reveal, SectionHeader } from "@/components/Reveal";
+import { MediaFrame, FloatingStat } from "@/components/MediaFrame";
+import { pageHead, SITE_URL } from "@/lib/site";
+
+const SERVICES = [
+  { id: "iso-27001", icon: FileCheck, title: "ISO 27001 audit support", text: "Gap assessment, ISMS documentation, risk register, Statement of Applicability and pre-audit review.", to: "/iso-audit" },
+  { id: "aws-cloud-security", icon: Cloud, title: "AWS cloud security review", text: "IAM, S3, VPC, KMS, logging and detection reviewed against CIS and the Well-Architected Security Pillar.", to: "/cloud-security" },
+  { id: "web-application-security", icon: Code2, title: "Web application security (VAPT)", text: "Manual, OWASP-aligned testing of authentication, APIs and business logic, with developer-ready fixes." },
+  { id: "infrastructure-review", icon: Server, title: "Infrastructure review", text: "Network, server, firewall and ACL hardening with a prioritised remediation checklist." },
+  { id: "dpdp-compliance", icon: Scale, title: "DPDP Act compliance", text: "Personal-data inventory, consent and notice review, processor assessments and a breach-response playbook." },
+  { id: "security-monitoring", icon: Eye, title: "Security monitoring", text: "Log coverage, SIEM rule review, alert tuning and incident playbooks for faster detection." },
+  { id: "policy-documentation", icon: FileText, title: "Policies & evidence packs", text: "Information security policies, SOPs and audit evidence tailored to your standards." },
+  { id: "risk-assessment", icon: AlertTriangle, title: "Risk assessment", text: "Asset-based risk assessment, threat modelling and a remediation priority matrix." },
+  { id: "security-consultation", icon: Shield, title: "Security advisory", text: "Programme reviews, security roadmaps and executive briefings for leadership and boards." },
+] as const;
 
 export const Route = createFileRoute("/services")({
-  head: () => ({
-    links: [{ rel: "canonical", href: "https://www.bxim.in/services" }],
-    meta: [
-      { property: "og:url", content: "https://www.bxim.in/services" },
-      { property: "og:image", content: "https://www.bxim.in/brand/og-default.png" },
-      { title: "Cybersecurity Services — BXIM Consultancy" },
-      { name: "description", content: "ISO audit support, web application security review, AWS cloud security, infrastructure review, monitoring, and compliance documentation services." },
-      { property: "og:title", content: "Cybersecurity Services — BXIM" },
-      { property: "og:description", content: "Full-spectrum security advisory and technical review services from an OSCP-led, ISO/IEC 27001 certified team." },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
+  head: () => {
+    const h = pageHead({
+      title: "Cybersecurity Services — ISO 27001, VAPT, AWS & DPDP | BXIM Consultancy",
+      description:
+        "ISO 27001 audit support, VAPT and web application security, AWS cloud security reviews and DPDP compliance from an OSCP-led, ISO/IEC 27001 certified team.",
+      path: "/services",
+    });
+    return {
+      ...h,
+      scripts: [
+        {
+          type: "application/ld+json",
+          children: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "ItemList",
+            itemListElement: SERVICES.map((s, i) => ({
+              "@type": "ListItem",
+              position: i + 1,
+              item: { "@type": "Service", name: s.title, description: s.text, provider: { "@id": `${SITE_URL}/#organization` } },
+            })),
+          }),
+        },
+      ],
+    };
+  },
   component: Services,
 });
-
-const services = [
-  {
-    icon: FileText,
-    title: "DPDP Act Compliance",
-    overview: "Readiness programmes for India's Digital Personal Data Protection Act.",
-    deliverables: ["Personal data inventory", "Consent & notice review", "Vendor and processor assessment", "Breach response playbook"],
-    benefits: ["Avoid regulatory penalties", "Customer trust", "Audit-ready evidence"],
-    to: null,
-  },
-  {
-    icon: FileCheck,
-    title: "ISO Audit Readiness Support",
-    overview: "End-to-end support to achieve ISO 27001 certification.",
-    deliverables: ["Gap assessment report", "ISMS documentation pack", "Risk register & SOA", "Pre-audit mock review"],
-    benefits: ["Customer & enterprise trust", "Win larger contracts", "Regulatory alignment"],
-    to: "/iso-audit",
-  },
-  {
-    icon: Cloud,
-    title: "AWS Cloud Security Review",
-    overview: "Architecture assessment and configuration hardening for AWS environments.",
-    deliverables: ["IAM & privilege audit", "S3, VPC, KMS review", "CIS Benchmark gap report", "Remediation roadmap"],
-    benefits: ["Reduce breach risk", "Meet compliance requirements", "Improve cloud posture"],
-    to: "/cloud-security",
-  },
-  {
-    icon: Shield,
-    title: "Cybersecurity Consultation",
-    overview: "Strategic advisory on security programs, risk management, and roadmaps.",
-    deliverables: ["Security program review", "Risk management framework", "Security roadmap", "Executive briefing"],
-    benefits: ["Strategic clarity", "Prioritized investments", "Board-ready reporting"],
-    to: null,
-  },
-  {
-    icon: Code2,
-    id: "web-application-security",
-    title: "Web Application Security Review",
-    overview: "Manual and tool-assisted review aligned with OWASP Top 10.",
-    deliverables: ["OWASP-aligned findings", "Authentication & API review", "Business logic testing", "Severity-rated report"],
-    benefits: ["Protect user data", "Prevent application breaches", "Developer-friendly fixes"],
-    to: null,
-  },
-  {
-    icon: Server,
-    id: "infrastructure-review",
-    title: "Infrastructure Security Review",
-    overview: "Network, server, and infrastructure hardening with prioritized remediation.",
-    deliverables: ["Network topology review", "Server configuration audit", "Firewall & ACL assessment", "Hardening checklist"],
-    benefits: ["Reduce attack surface", "Prevent lateral movement", "Operational confidence"],
-    to: null,
-  },
-  {
-    icon: Eye,
-    title: "Security Monitoring Assistance",
-    overview: "Setup and tuning of logging, alerting, and detection workflows.",
-    deliverables: ["Log coverage assessment", "SIEM rule review", "Alert configuration", "Incident playbooks"],
-    benefits: ["Faster threat detection", "Reduce MTTD/MTTR", "Continuous visibility"],
-    to: null,
-  },
-  {
-    icon: Wrench,
-    title: "Technical Troubleshooting",
-    overview: "Hands-on support for incidents, misconfigurations, and security failures.",
-    deliverables: ["Incident investigation", "Misconfiguration fixes", "Security integration support", "Root cause report"],
-    benefits: ["Fast resolution", "Prevent recurrence", "Expert guidance"],
-    to: null,
-  },
-  {
-    icon: FileText,
-    title: "Policy & Compliance Documentation",
-    overview: "Security policies, SOPs, and evidence packs tailored to audit standards.",
-    deliverables: ["Information security policy", "Access control & backup SOPs", "Evidence pack for audits", "Custom policy drafts"],
-    benefits: ["Audit confidence", "Internal governance", "Regulatory readiness"],
-    to: null,
-  },
-  {
-    icon: AlertTriangle,
-    title: "Risk Assessment & Remediation",
-    overview: "Identify, prioritize, and remediate security risks with clear guidance.",
-    deliverables: ["Asset-based risk assessment", "Threat modeling", "Remediation priority matrix", "Progress tracking"],
-    benefits: ["Informed decisions", "Business risk clarity", "Measurable improvements"],
-    to: null,
-  },
-];
 
 function Services() {
   return (
     <PageShell>
-      <PageHero
-        eyebrow="Services"
-        title="Cybersecurity services built for real businesses."
-        subtitle="From ISO audit readiness to active cloud security review — practical, OSCP-led security expertise across the full stack."
-      />
+      <section className="bg-gradient-hero">
+        <div className="container-site grid items-center gap-14 py-16 lg:grid-cols-2 lg:py-24">
+          <Reveal>
+            <p className="eyebrow mb-4">Security services</p>
+            <h1 className="text-4xl font-bold leading-[1.08] md:text-[3.25rem]">Find and fix risk before an auditor or attacker does.</h1>
+            <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground">
+              Hands-on security testing, cloud reviews and compliance programmes, led by an OSCP-certified engineer and delivered under
+              ISO/IEC 27001 controls.
+            </p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Link to="/book-consultation" className="btn-action text-base">Book a free consultation <ArrowRight className="h-4 w-4" /></Link>
+              <a href="#all-services" className="btn-outline text-base">View all services</a>
+            </div>
+          </Reveal>
+          <Reveal delay={0.1}>
+            <MediaFrame src="/images/security-ops.jpg" alt="Security consultant reviewing monitoring dashboards" priority>
+              <FloatingStat className="-bottom-6 left-4 md:-left-8" icon={<Award className="h-5 w-5" />} title="OSCP-led" text="Certified offensive security" />
+              <FloatingStat className="-top-6 right-4 md:-right-6" icon={<Lock className="h-5 w-5" />} title="ISO/IEC 27001" text="Certified company" />
+            </MediaFrame>
+          </Reveal>
+        </div>
+      </section>
 
-      <section className="max-w-7xl mx-auto px-6 py-20">
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
-          {services.map((s, i) => (
-            <motion.div
-              key={s.title}
-              id={"id" in s ? (s as { id?: string }).id : undefined}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: i * 0.05 }}
-              className="scroll-mt-24 group glass rounded-2xl p-7 hover:border-accent/35 hover:shadow-glow transition-all duration-300 flex flex-col"
-            >
-              <div className="w-12 h-12 rounded-xl bg-gradient-cyan-soft border border-accent/20 flex items-center justify-center mb-5 group-hover:border-accent/40 transition-colors">
-                <s.icon className="w-5.5 h-5.5 text-accent" />
-              </div>
-              <h3 className="text-lg font-display font-semibold mb-2">{s.title}</h3>
-              <p className="text-sm text-muted-foreground leading-relaxed mb-5">{s.overview}</p>
-
-              <div className="mt-auto space-y-4">
-                {/* Deliverables */}
-                <div>
-                  <p className="text-xs font-semibold uppercase tracking-widest text-muted-foreground mb-2">Deliverables</p>
-                  <ul className="space-y-1">
-                    {s.deliverables.map((d) => (
-                      <li key={d} className="flex items-start gap-2 text-xs text-foreground/80">
-                        <CheckCircle2 className="w-3 h-3 text-accent mt-0.5 shrink-0" />
-                        {d}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                {s.to && (
-                  <Link
-                    to={s.to}
-                    className="inline-flex items-center gap-1.5 text-xs text-accent font-semibold hover:gap-2.5 transition-all"
-                  >
-                    Learn more <ArrowRight className="w-3 h-3" />
-                  </Link>
+      <section id="all-services" className="container-site scroll-mt-24 py-20">
+        <SectionHeader eyebrow="What we do" title="Nine services, one accountable team." intro="Pick a single engagement or combine them into a programme. Every engagement starts with a written scope." />
+        <div className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          {SERVICES.map((s, i) => (
+            <Reveal key={s.id} delay={(i % 3) * 0.05}>
+              <article id={s.id} className="lift flex h-full scroll-mt-28 flex-col rounded-lg border border-border bg-white p-6">
+                <span className="flex h-11 w-11 items-center justify-center rounded-md bg-brand/10 text-brand-deep"><s.icon className="h-5 w-5" /></span>
+                <h2 className="mt-4 text-xl font-bold">{s.title}</h2>
+                <p className="mt-2 flex-1 leading-relaxed text-muted-foreground">{s.text}</p>
+                {"to" in s && s.to ? (
+                  <Link to={s.to} className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-brand-deep">Learn more <ArrowRight className="h-4 w-4" /></Link>
+                ) : (
+                  <Link to="/book-consultation" className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-brand-deep">Discuss scope <ArrowRight className="h-4 w-4" /></Link>
                 )}
-              </div>
-            </motion.div>
+              </article>
+            </Reveal>
           ))}
         </div>
+      </section>
 
-        {/* CTA */}
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="mt-16 glass rounded-3xl p-10 md:p-14 text-center relative overflow-hidden"
-        >
-          <div className="absolute inset-0 bg-gradient-hero opacity-50" />
-          <div className="relative">
-            <h2 className="text-3xl md:text-4xl font-display font-bold text-silver-gradient mb-4">
-              Need something specific?
-            </h2>
-            <p className="text-muted-foreground max-w-xl mx-auto mb-8 text-lg">
-              Every business has unique security needs. Book a free consultation to discuss your scope.
-            </p>
-            <Link
-              to="/book-consultation"
-              className="group inline-flex items-center gap-2.5 px-7 py-3.5 bg-gradient-cyan text-accent-foreground font-semibold rounded-xl hover:shadow-glow transition-all duration-300 text-sm"
-            >
-              Book a Security Consultation <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-            </Link>
-          </div>
-        </motion.div>
+      <section className="bg-mist py-20">
+        <div className="container-site grid items-center gap-12 lg:grid-cols-2">
+          <SectionHeader eyebrow="What you receive" title="Reports your engineers and your board can both use." />
+          <Reveal delay={0.08}>
+            <ul className="grid gap-3 sm:grid-cols-2">
+              {["Executive summary in plain language", "Findings ranked by business risk", "Step-by-step remediation guidance", "Evidence mapped to ISO 27001 / CIS", "Re-test after fixes are applied", "Walkthrough call with your team"].map((t) => (
+                <li key={t} className="flex gap-3 rounded-lg border border-border bg-white p-4 text-navy">
+                  <Check className="mt-0.5 h-5 w-5 shrink-0 text-success" /> {t}
+                </li>
+              ))}
+            </ul>
+          </Reveal>
+        </div>
+      </section>
+
+      <section className="container-site py-20">
+        <Reveal className="rounded-xl bg-navy p-10 text-center md:p-14">
+          <h2 className="text-3xl font-bold md:text-4xl" style={{ color: "#fff" }}>Not sure where to start?</h2>
+          <p className="mx-auto mt-4 max-w-xl text-lg text-slate-300">A free 30-minute call with our security lead to map your risks and the right first engagement.</p>
+          <Link to="/book-consultation" className="btn-action mt-8 text-base">Book a consultation <ArrowRight className="h-4 w-4" /></Link>
+        </Reveal>
       </section>
     </PageShell>
   );

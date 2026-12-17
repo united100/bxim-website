@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { ArrowRight, Check, Loader2, ShieldCheck } from "lucide-react";
 import { PageShell } from "@/components/PageShell";
+import { MediaFrame } from "@/components/MediaFrame";
 import { Reveal } from "@/components/Reveal";
 import { Field, FormAlert, Honeypot, inputClass } from "@/components/FormBits";
 import { submitContact } from "@/lib/dynamodb";
@@ -92,6 +93,7 @@ function Pilot() {
               <ShieldCheck className="h-8 w-8 shrink-0 text-brand-deep" />
               Your customers' data is handled by an ISO/IEC 27001 certified, DPDP compliant team.
             </div>
+            <MediaFrame className="mt-10 hidden lg:block" src="/images/training.jpg" alt="Support agents being trained on a client's processes before go-live" />
           </Reveal>
 
           <Reveal delay={0.08} className="lg:col-span-3">

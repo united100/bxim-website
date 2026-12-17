@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, Check, Clock, Gauge, FileText, Lock, ShieldCheck, Headphones, BarChart3, Moon } from "lucide-react";
 import { PageShell } from "@/components/PageShell";
 import { Reveal, SectionHeader } from "@/components/Reveal";
+import { MediaFrame, FloatingStat } from "@/components/MediaFrame";
 import { CoverageClock, CostEstimator, OnboardingTimeline, PeakScaling, TicketFlow } from "@/components/SupportVisuals";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { COMPANY, pageHead, SITE_URL, SUPPORT } from "@/lib/site";
@@ -102,7 +103,10 @@ function CustomerSupport() {
             </ul>
           </Reveal>
           <Reveal delay={0.1}>
-            <CoverageClock />
+            <MediaFrame src="/images/support-team.jpg" alt="BXIM support agents answering customer emails and chats" priority>
+              <FloatingStat className="-left-4 bottom-6 md:-left-8" icon={<Clock className="h-5 w-5 text-brand-deep" />} title="Live in 10 days" text="On your own help desk" />
+              <FloatingStat className="-right-3 top-6 md:-right-6" icon={<Check className="h-5 w-5 text-success" />} title={`$${SUPPORT.pricePerAgent.toLocaleString("en-US")}/agent`} text="Flat monthly rate" />
+            </MediaFrame>
           </Reveal>
         </div>
       </section>
@@ -124,6 +128,14 @@ function CustomerSupport() {
               </article>
             </Reveal>
           ))}
+        </div>
+      </section>
+
+      {/* Coverage */}
+      <section className="border-y border-border bg-white py-20">
+        <div className="container-site grid items-center gap-12 lg:grid-cols-2">
+          <Reveal><CoverageClock /></Reveal>
+          <SectionHeader eyebrow="Round-the-clock coverage" title="US daytime, nights and weekends — all covered." intro="Our teams work in shifts across time zones, so a customer who writes at 3 a.m. gets the same quality answer as one who writes at noon. Same flat rate for every hour." />
         </div>
       </section>
 

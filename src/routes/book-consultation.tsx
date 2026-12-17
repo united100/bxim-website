@@ -1,66 +1,93 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { motion } from "framer-motion";
-import { Calendar, Clock, Shield, CheckCircle2 } from "lucide-react";
-import { PageShell, PageHero } from "@/components/PageShell";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { Calendar, Clock, ShieldCheck, CheckCircle2, Headphones, ArrowRight } from "lucide-react";
+import { PageShell } from "@/components/PageShell";
+import { Reveal } from "@/components/Reveal";
+import { MediaFrame } from "@/components/MediaFrame";
+import { pageHead, SUPPORT } from "@/lib/site";
+
+const CALENDLY_URL = "https://calendly.com/manas-g";
 
 export const Route = createFileRoute("/book-consultation")({
-  head: () => ({
-    links: [{ rel: "canonical", href: "https://www.bxim.in/book-consultation" }],
-    meta: [
-      { property: "og:url", content: "https://www.bxim.in/book-consultation" },
-      { property: "og:image", content: "https://www.bxim.in/brand/og-default.png" },
-      { title: "Book a Security Consultation — BXIM Consultancy" },
-      { name: "description", content: "Schedule a free 30-minute cybersecurity consultation with BXIM. We'll review your posture and outline practical next steps." },
-      { property: "og:title", content: "Book a Security Consultation" },
-      { property: "og:description", content: "Free 30-minute consultation with an OSCP-certified security expert." },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
+  head: () =>
+    pageHead({
+      title: "Book a Security Consultation — BXIM Consultancy",
+      description:
+        "Schedule a free 30-minute cybersecurity consultation with BXIM's OSCP-certified team. We review your security posture and outline practical next steps.",
+      path: "/book-consultation",
+    }),
   component: Book,
 });
 
 function Book() {
   return (
     <PageShell>
-      <PageHero
-        eyebrow="Book a Call"
-        title="Book a Security Consultation."
-        subtitle="Schedule a free 30-minute call. We'll review your current security posture and outline a practical path forward."
-      />
+      <section className="bg-gradient-hero">
+        <div className="container-site grid items-center gap-12 py-16 lg:grid-cols-2 lg:py-20">
+          <Reveal>
+            <p className="eyebrow mb-4">Free security consultation</p>
+            <h1 className="text-4xl font-bold leading-[1.08] md:text-5xl">Talk to a security engineer, not a salesperson.</h1>
+            <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground">
+              A focused 30-minute call to understand your systems, your compliance deadlines and your biggest risks. You leave with clear,
+              practical next steps, whether or not you work with us.
+            </p>
+            <ul className="mt-8 grid gap-3 sm:grid-cols-3">
+              {[
+                { icon: Clock, t: "30 minutes" },
+                { icon: ShieldCheck, t: "OSCP-led" },
+                { icon: CheckCircle2, t: "No obligation" },
+              ].map((b) => (
+                <li key={b.t} className="flex items-center gap-2 rounded-lg border border-border bg-white px-4 py-3 text-sm font-semibold text-navy">
+                  <b.icon className="h-5 w-5 text-brand-deep" /> {b.t}
+                </li>
+              ))}
+            </ul>
+          </Reveal>
+          <Reveal delay={0.1}>
+            <MediaFrame src="/images/iso-audit.jpg" alt="BXIM consultant reviewing a security assessment with a client" priority />
+          </Reveal>
+        </div>
+      </section>
 
-      <section className="max-w-7xl mx-auto px-6 py-20 grid lg:grid-cols-3 gap-10">
-        <motion.div initial={{ opacity: 0, x: -20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} className="space-y-5">
-          {[
-            { icon: Clock, title: "30 minutes", body: "A focused call to understand your scope and goals." },
-            { icon: Shield, title: "OSCP-led", body: "Speak directly with a certified security professional." },
-            { icon: CheckCircle2, title: "No obligation", body: "Free consultation. Walk away with clear next steps." },
-          ].map((b) => (
-            <div key={b.title} className="glass rounded-2xl p-6">
-              <b.icon className="w-7 h-7 text-accent mb-3" />
-              <h3 className="font-display font-semibold mb-1">{b.title}</h3>
-              <p className="text-sm text-muted-foreground">{b.body}</p>
-            </div>
-          ))}
-        </motion.div>
-
-        <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="lg:col-span-2 glass rounded-2xl p-8 md:p-10">
-          <div className="flex items-center gap-3 mb-6">
-            <Calendar className="w-7 h-7 text-accent" />
-            <h2 className="text-2xl font-display font-bold">Pick a time that works for you</h2>
+      <section className="container-site grid gap-10 py-20 lg:grid-cols-3">
+        <Reveal className="space-y-5">
+          <h2 className="text-2xl font-bold">What we'll cover</h2>
+          <ul className="space-y-4 text-muted-foreground">
+            {[
+              "Your current setup: cloud, applications and access",
+              "Compliance goals: ISO 27001, DPDP, client audits",
+              "Top risks and quick wins you can act on now",
+              "Whether a VAPT, audit or cloud review makes sense",
+            ].map((t) => (
+              <li key={t} className="flex gap-3"><CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-success" /> {t}</li>
+            ))}
+          </ul>
+          <div className="rounded-lg border border-border bg-mist p-5">
+            <Headphones className="h-6 w-6 text-brand-deep" />
+            <p className="mt-3 font-semibold text-navy">Looking for customer support instead?</p>
+            <p className="mt-1 text-sm text-muted-foreground">Start a free {SUPPORT.pilotDays}-day support pilot on your own help desk.</p>
+            <Link to="/pilot" className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-brand-deep">
+              Start free pilot <ArrowRight className="h-4 w-4" />
+            </Link>
           </div>
-          <div className="rounded-xl border border-border bg-card/30 p-2 min-h-[600px]">
+        </Reveal>
+
+        <Reveal delay={0.08} className="lg:col-span-2">
+          <div className="rounded-xl border border-border bg-white p-6 shadow-card md:p-8">
+            <div className="mb-5 flex items-center gap-3">
+              <Calendar className="h-6 w-6 text-brand-deep" />
+              <h2 className="text-2xl font-bold">Pick a time that works for you</h2>
+            </div>
             <iframe
               title="Book a consultation with BXIM"
-              src="https://calendly.com/bxim"
-              className="w-full h-[640px] rounded-lg"
-              style={{ minHeight: 600, border: 0 }}
+              src={`${CALENDLY_URL}?hide_gdpr_banner=1&primary_color=2f7fc1`}
+              className="h-[680px] w-full rounded-lg border border-border"
+              loading="lazy"
             />
+            <p className="mt-4 text-center text-xs text-muted-foreground">
+              Calendar not loading? <a className="font-semibold text-brand-deep underline" href={CALENDLY_URL} target="_blank" rel="noopener noreferrer">Open the booking page</a>.
+            </p>
           </div>
-          <p className="mt-4 text-xs text-muted-foreground text-center">
-            Powered by Calendly
-          </p>
-        </motion.div>
+        </Reveal>
       </section>
     </PageShell>
   );
